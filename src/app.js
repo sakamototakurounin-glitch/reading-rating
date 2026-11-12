@@ -386,26 +386,35 @@ function historyRatingText(record) {
     ? `Rating ${record.displayRatingBefore} → ${record.displayRatingAfter}` : 'Rating記録なし';
 }
 
-function renderTrend() {
+const TREND_AXIS_KEY='reading-rating-trend-axis';
+function trendAxis(){try{return localStorage.getItem(TREND_AXIS_KEY)==='count'?'count':'date';}catch{return 'date';}}
+function renderTrend(axis) {
+  if(axis!=='date'&&axis!=='count')axis=trendAxis();
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
+  try{localStorage.setItem(TREND_AXIS_KEY,axis);}catch{}
   const trend=buildTrend(store.quickHistory,store.longHistory);
   const W=340,H=230,L=34,R=14,T=14,B=30,x0=L,x1=W-R,y0=H-B,y1=T;
   const fmt=(t)=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`;};
   let chart='';
   if(trend.empty){chart='<p class="empty-row">まだ記録がありません。セッションを終えると、ここにRatingの推移が表示されます。</p>';}
   else{
-    const span=trend.tMax-trend.tMin,sx=(t)=>span?x0+(t-trend.tMin)/span*(x1-x0):(x0+x1)/2,sy=(v)=>y0-(v-trend.yMin)/(trend.yMax-trend.yMin)*(y0-y1);
+    // 横軸：日付（実際の日時の間隔）か回数（各モードの何回目か）
+    const byCount=axis==='count',lo=byCount?0:trend.tMin,hi=byCount?trend.nMax:trend.tMax,span=hi-lo;
+    const sx=(p)=>{const v=byCount?p.n:p.t;return span?x0+(v-lo)/span*(x1-x0):(x0+x1)/2;},sy=(v)=>y0-(v-trend.yMin)/(trend.yMax-trend.yMin)*(y0-y1);
     const grid=[trend.yMin,(trend.yMin+trend.yMax)/2,trend.yMax].map((v)=>`<line x1="${x0}" x2="${x1}" y1="${sy(v)}" y2="${sy(v)}" class="trend-grid"/><text x="${x0-6}" y="${sy(v)+4}" text-anchor="end" class="trend-label">${Math.round(v)}</text>`).join('');
-    const line=(mode)=>{const pts=trend.series[mode];if(!pts.length)return '';const path=pts.map((p)=>`${sx(p.t).toFixed(1)},${sy(p.rating).toFixed(1)}`).join(' ');
-      const dots=pts.map((p)=>mode==='quick'?`<circle cx="${sx(p.t).toFixed(1)}" cy="${sy(p.rating).toFixed(1)}" r="4.5" class="trend-dot"/>`:`<rect x="${(sx(p.t)-4).toFixed(1)}" y="${(sy(p.rating)-4).toFixed(1)}" width="8" height="8" class="trend-dot"/>`).join('');
+    const xLabels=byCount?['開始',`${trend.nMax}回`]:[fmt(trend.tMin),fmt(trend.tMax)];
+    const line=(mode)=>{const pts=trend.series[mode];if(!pts.length)return '';const path=pts.map((p)=>`${sx(p).toFixed(1)},${sy(p.rating).toFixed(1)}`).join(' ');
+      const dots=pts.map((p)=>mode==='quick'?`<circle cx="${sx(p).toFixed(1)}" cy="${sy(p.rating).toFixed(1)}" r="4.5" class="trend-dot"/>`:`<rect x="${(sx(p)-4).toFixed(1)}" y="${(sy(p.rating)-4).toFixed(1)}" width="8" height="8" class="trend-dot"/>`).join('');
       return `<g class="trend-${mode}">${pts.length>1?`<polyline points="${path}" class="trend-line"/>`:''}${dots}</g>`;};
     const last=(mode)=>{const pts=trend.series[mode];return pts.length?pts[pts.length-1].rating:'—';};
     const count=(mode)=>Math.max(0,trend.series[mode].length-1);
-    chart=`<div class="trend-legend"><span class="trend-key trend-quick"><i></i>Quick <b>${last('quick')}</b><small>${count('quick')}回</small></span><span class="trend-key trend-long"><i></i>Long <b>${last('long')}</b><small>${count('long')}回</small></span></div>
-      <svg class="trend-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ratingの推移。Quick ${last('quick')}、Long ${last('long')}">${grid}<text x="${x0}" y="${H-8}" class="trend-label">${fmt(trend.tMin)}</text><text x="${x1}" y="${H-8}" text-anchor="end" class="trend-label">${fmt(trend.tMax)}</text>${line('quick')}${line('long')}</svg>`;
+    chart=`<div class="review-toggle trend-axis" role="group" aria-label="横軸"><button type="button" data-trend-axis="date" class="${byCount?'':'active'}" aria-pressed="${!byCount}">日付</button><button type="button" data-trend-axis="count" class="${byCount?'active':''}" aria-pressed="${byCount}">回数</button></div>
+      <div class="trend-legend"><span class="trend-key trend-quick"><i></i>Quick <b>${last('quick')}</b><small>${count('quick')}回</small></span><span class="trend-key trend-long"><i></i>Long <b>${last('long')}</b><small>${count('long')}回</small></span></div>
+      <svg class="trend-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ratingの推移（横軸：${byCount?'回数':'日付'}）。Quick ${last('quick')}、Long ${last('long')}">${grid}<text x="${x0}" y="${H-8}" class="trend-label">${xLabels[0]}</text><text x="${x1}" y="${H-8}" text-anchor="end" class="trend-label">${xLabels[1]}</text>${line('quick')}${line('long')}</svg>`;
   }
   app.innerHTML=`<section class="history-page compact-history trend-page"><header><p class="eyebrow">RATING TREND</p><h1>レーティングの推移</h1><p>セッションごとのRatingの変化です（表示値）。</p></header>${chart}<button class="text-button" data-profile>← プロフィール</button></section>`;
   app.querySelector('[data-profile]').onclick=renderProfile;
+  app.querySelectorAll('[data-trend-axis]').forEach((button)=>button.onclick=()=>renderTrend(button.dataset.trendAxis));
 }
 function renderHistory(filter='all') {
   const items=[]; if(filter!=='quick')store.longHistory.forEach((r,i)=>items.push({mode:'long',record:r,index:i})); if(filter!=='long')store.quickHistory.forEach((r,i)=>items.push({mode:'quick',record:r,index:i}));

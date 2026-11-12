@@ -70,6 +70,20 @@ test('プロフィールにセッション数はなく、Rating推移ボタン�
   await expect(page.locator('.trend-long .trend-dot')).toHaveCount(2);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+  // 横軸の切り替え：日付 ↔ 回数。点の位置が変わり、選択は再訪時も保たれる
+  const xs = () => page.locator('.trend-quick .trend-dot').evaluateAll((els) => els.map((e) => Math.round(Number(e.getAttribute('cx')))));
+  await expect(page.locator('[data-trend-axis="date"]')).toHaveAttribute('aria-pressed', 'true');
+  const byDate = await xs();
+  await page.locator('[data-trend-axis="count"]').click();
+  await expect(page.locator('[data-trend-axis="count"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.trend-chart')).toContainText('2回');
+  const byCount = await xs();
+  expect(byCount).not.toEqual(byDate);
+  expect(byCount[1] - byCount[0]).toBe(byCount[2] - byCount[1]);
   await page.locator('[data-profile]').click();
   await expect(page.locator('.profile-ratings')).toBeVisible();
+  await page.locator('[data-trend]').click();
+  await expect(page.locator('[data-trend-axis="count"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-trend-axis="date"]').click();
+  expect(await xs()).toEqual(byDate);
 });

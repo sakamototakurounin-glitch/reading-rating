@@ -29,3 +29,11 @@ test('buildTrend never drops outside 0-100 and keeps a 20 point window near the 
   const lo = buildTrend([], [rec('2026-10-01T00:00:00Z', 0, 2)]);
   assert.equal(lo.yMin, 0); assert.ok(lo.yMax >= 20);
 });
+
+test('points carry the per-mode session count for the count axis', () => {
+  const t = buildTrend([rec('2026-10-01T00:00:00Z', 30, 31), rec('2026-10-05T00:00:00Z', 31, 33), rec('2026-10-02T00:00:00Z', 31, 31)],
+    [rec('2026-10-03T00:00:00Z', 50, 52)]);
+  assert.deepEqual(t.series.quick.map((p) => p.n), [0, 1, 2, 3]);
+  assert.deepEqual(t.series.long.map((p) => p.n), [0, 1]);
+  assert.equal(t.nMax, 3);
+});

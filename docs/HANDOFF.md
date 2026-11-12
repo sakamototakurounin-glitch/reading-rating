@@ -15,6 +15,9 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 - E2E はLong採点（20+10=30、要約11→10、和訳の並び）とQuick Rating・読書時間・旧履歴互換性・リセットを検証する。`scripts/check-bank-browser.mjs` は旧来のAPI再試行などの追加確認用（Edge 前提）。
 
 ## 作業記録
+### 2026-11-10 Claude Code — Rating推移の横軸を日付／回数で切り替え（`claude/trend-axis`）
+- 仕様変更：推移グラフに「日付／回数」の切り替えを追加。回数は各モードでの何回目か（0 = 最初のセッション前）を等間隔に並べる。選択は端末に保存（localStorage `reading-rating-trend-axis`、失敗時は日付）。
+- 変更：`lib/rating-trend.js`（各点に回数 n、`nMax`）、`src/app.js`（renderTrend）、`styles.css`。テスト追加。npm test 105件・E2E 34件成功（1回だけ原因不明の失敗が出たが、その後6回連続で成功し再現せず）。
 ### 2026-11-06 Claude Code — Quick に和訳と未知語マークを追加（`claude/quick-ja-vocab`）
 - データ：Quick 167本の本文和訳を `data/translations/quick/` に追加、`quick.json` の各設問に `prompt_ja`・`options[].text_ja` を追加（英文・正解・解説は変更なし）。翻訳は Sonnet、意味の誤りの確認と修正（15か所）は Opus。
 - 仕様変更：Quick の結果画面も解説の代わりに「和訳を見る」と本文の「和訳」タブを表示。見出しは「回答・和訳・本文を復習」。
