@@ -12,18 +12,33 @@ import { loadBank, chooseLongLevel, takeBankItems, adaptQuick, adaptLong, isCorr
 import { normalizeSummaryGrade } from '../lib/summary-scoring.js';
 import { answerInputHtml, mountAnswerInput } from './answer-input.js';
 import { isJapaneseMeaning, normalizeUnknownWord, normalizeUnknownWords, historyRecordId } from '../lib/history-format.js';
-import { putSession, deleteSession, clearSessions, hydrateHistory } from '../lib/history-db.js';
+import { putSession, deleteSession, clearSessions, hydrateHistory, persistLongRatingMigration } from '../lib/history-db.js';
+import { LONG_RATING_VERSION, recalculateLongHistory } from '../lib/rating-history.js';
 import { needsConciseMeaning, repairConciseMeanings } from '../lib/vocabulary-meaning.js';
 import { passageWordTokens, vocabularyFromSelection, resolveSelectedVocabulary } from '../lib/expression-selection.js';
 
 const app = document.querySelector('#app');
 let store = loadState();
 let session = null;
-let historyHydrated = false;
+let appReady = false;
 let activeQuestionTimerCancel = () => {};
 const fmtTime = (seconds) => { const value=Math.max(0,Math.ceil(seconds)); return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`; };
 const escapeHtml = (value='') => value.replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 const nowSeconds = () => performance.now() / 1000;
+
+async function initializeApp() {
+  appReady=false; document.querySelector('.profile-button').disabled=true;
+  renderLoading('履歴を確認中','保存済みのRatingを確認しています。');
+  try {
+    const hydrated=await hydrateHistory(loadState(),{strict:true});
+    const migrated=recalculateLongHistory(hydrated);
+    await persistLongRatingMigration(hydrated,migrated);
+    store=migrated; appReady=true; document.querySelector('.profile-button').disabled=false; renderHome();
+  } catch(error) {
+    app.innerHTML=`<section class="generation-error" role="alert"><h1>履歴の更新を完了できませんでした</h1><p>${escapeHtml(error.message)}</p><p>点数・本文・回答は保持されています。</p><button class="primary-button dark" data-retry-history>再試行する</button></section>`;
+    app.querySelector('[data-retry-history]').onclick=initializeApp;
+  }
+}
 
 function renderHome() {
   if(session?.timer)clearInterval(session.timer);
@@ -260,6 +275,7 @@ async function submitLong(event) {
   const grade=normalizeSummaryGrade(gradeResponse); const {summaryScore,multipleChoiceScore,totalScore,actualAccuracy:actual}=scoreLong(mcCorrect,grade.rawScore); const expected=expectedAccuracy(store.internalRating,session.difficulty); const oldRating=store.internalRating; const ratingUpdate=updateRatingWithCalibration(oldRating,actual,expected,store.longHistory.length);
   const record={id:current.sessionId,date:new Date().toISOString(),title:session.content.title,originalPassage:session.content.passage,japaneseTranslation:session.content.translation,internalRatingBefore:oldRating,internalRatingAfter:ratingUpdate.newRating,displayRatingBefore:displayRating(oldRating),displayRatingAfter:displayRating(ratingUpdate.newRating),ratingMultiplier:ratingUpdate.multiplier,passageDifficulty:session.difficulty,passageRating:passageRating(session.difficulty),expectedAccuracy:expected,actualAccuracy:actual,totalScore,multipleChoiceScore,summaryScore,summaryDisplayScore:summaryScore,summaryElementScore:grade.elementScore,summaryImpressionScore:grade.impressionScore,rawSummaryScore:grade.rawScore,summaryElements:grade.elements,readingTime:session.readingTime,unknownWords:normalizeUnknownWords(unknownWords),passage:session.content,questions:session.content.questions,answers:session.longAnswers,summary,goodPoints:grade.goodPoints,missingPoints:grade.missingPoints,improvements:grade.improvements,feedback:grade.feedback,modelAnswer:grade.modelSummary||session.content.sampleSummary,sampleSummary:session.content.sampleSummary};
   Object.assign(record,{scoringVersion:LONG_SCORING.version,scoreMax:LONG_SCORING.scoreMax,multipleChoiceMax:LONG_SCORING.multipleChoiceMax,pointsPerQuestion:LONG_SCORING.pointsPerQuestion});
+  record.ratingRuleVersion=LONG_RATING_VERSION;
   const nextStore={...store,internalRating:ratingUpdate.newRating,longHistory:[record,...store.longHistory]};delete nextStore.pendingLong;
   saveState(nextStore);store=nextStore;current.committed=true;void putSession('long', record);renderLongResult(record);
   } catch {
@@ -378,7 +394,6 @@ function renderProfile() {
   app.innerHTML=`<section class="profile-page"><div class="profile-ratings" aria-label="モード別Rating"><div class="profile-rating" data-rating-mode="quick"><p>Quick Rating</p><strong>${displayRating(store.quickRating)}</strong></div><div class="profile-rating" data-rating-mode="long"><p>Long Rating</p><strong>${displayRating(store.internalRating)}</strong>${long.length<RATING.calibrationSessions?`<small>初回調整 ${long.length}/${RATING.calibrationSessions}</small>`:''}</div></div><button class="primary-button trend-button" data-trend>レーティングの推移 <span>→</span></button><div class="profile-links"><button class="primary-button" data-history="quick" data-mode="quick">Quick 履歴 <span>→</span></button><button class="primary-button" data-history="long" data-mode="long">Long 履歴 <span>→</span></button></div><details class="settings-panel"><summary>設定</summary><div class="settings-content"><div><strong>最初から始める</strong><p>履歴とRatingを削除し、初期Ratingの選択に戻ります。</p></div><button type="button" class="danger-button" data-reset>最初から</button><div class="reset-confirm" hidden><p>すべての学習データを削除します。元に戻せません。</p><button type="button" data-cancel-reset>キャンセル</button><button type="button" class="danger-button" data-confirm-reset>削除して最初から</button></div></div></details><button class="text-button profile-home" data-home>← ホーム</button></section>`;
   app.querySelectorAll('[data-history]').forEach((button)=>button.onclick=()=>renderHistory(button.dataset.history)); app.querySelector('[data-trend]').onclick=renderTrend; app.querySelector('[data-home]').onclick=renderHome;
   const confirm=app.querySelector('.reset-confirm'); app.querySelector('[data-reset]').onclick=()=>{confirm.hidden=false;}; app.querySelector('[data-cancel-reset]').onclick=()=>{confirm.hidden=true;}; app.querySelector('[data-confirm-reset]').onclick=()=>{resetState(); void clearSessions(); localStorage.removeItem('reading-rating-input-mode');store={...defaultState,longHistory:[],quickHistory:[]};renderRatingSetup();};
-  if(!historyHydrated){ historyHydrated=true; void hydrateHistory(store).then((next)=>{ if(next.longHistory!==store.longHistory||next.quickHistory!==store.quickHistory){store={...store,longHistory:next.longHistory,quickHistory:next.quickHistory};saveState(store);if(app.querySelector('.profile-page'))renderProfile();} }); }
 }
 
 function historyRatingText(record) {
@@ -435,4 +450,4 @@ function renderHistoryDetail(mode,index) {
   mountConciseVocabulary(record,mode,unknown);
 }
 
-document.querySelector('.profile-button').onclick=()=>{if(session?.timer)clearInterval(session.timer);session=null;document.body.classList.remove('question-active');renderProfile();}; document.querySelector('.brand').onclick=(event)=>{event.preventDefault();renderHome();}; renderHome();
+document.querySelector('.profile-button').onclick=()=>{if(!appReady)return;if(session?.timer)clearInterval(session.timer);session=null;document.body.classList.remove('question-active');renderProfile();}; document.querySelector('.brand').onclick=(event)=>{event.preventDefault();if(appReady)renderHome();}; void initializeApp();
