@@ -5,7 +5,7 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 ## 作業中（同時編集防止）
 | 担当AI | ブランチ | 編集予定ファイル | 開始日 |
 |---|---|---|---|
-| （なし） | | | |
+| Codex | `codex/long-rating-cap-15` | `lib/config.js`、`lib/rating-history.js`、`lib/history-db.js`、`lib/storage.js`、`src/app.js`、`tests/`、`e2e/`、`README.md`、`docs/` | 2026-11-30 |
 
 ## 未解決の問題
 - L0・L1・L6〜L9 の設問和訳は Sonnet で作成（抜き取りで意味の逆転 1 件を修正済み、全件の精査は未実施）。
