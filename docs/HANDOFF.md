@@ -15,6 +15,13 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 - E2E はLong採点（20+10=30、要約11→10、和訳の並び）とQuick Rating・読書時間・旧履歴互換性・リセットを検証する。`scripts/check-bank-browser.mjs` は旧来のAPI再試行などの追加確認用（Edge 前提）。
 
 ## 作業記録
+### 2026-11-30 Codex — Long変動上限±1.5・過去Rating再計算（`codex/long-rating-cap-15`）
+- 仕様変更：`RATING.deltaMax` のみ2.5→1.5。期待率・更新係数7.5・計算式は不変。Quickの固定増減・元の得点・教材・APIは変更しない。
+- 起動時にlocalStorageとIndexedDBを統合し、最古の内部開始RatingからLong履歴を時系列再計算。現在Rating・履歴・推移に反映する。旧25点／現30点の得点尺度は保持、削除済み履歴は復元しない。
+- 元のRating情報を各履歴 `ratingMigrationOriginal` と状態 `longRatingMigration` に保持。新規・移行済み履歴のバージョンは `long-cap-1.5-v1`。再読み込みで二重適用しない。
+- 移行完了まで学習を開始させず、読み込み・精度不足・保存エラーは明示して再試行。DBは単一トランザクション、失敗時はlocalStorageをロールバックする。
+- 検証：単体114件・ビルド・ローカルEdgeスマホ/PC E2E48件成功。両ストレージ統合、旧25点、二重適用、容量不足・DB読み書き失敗と再試行、プロフィール・履歴・推移、既存Quick・和訳・未知語を確認。本番APIや実ユーザーの履歴には接続していない。
+- 次の作業：PRレビューと明示的なマージ／公開指示待ち。公開後、各端末で同じブラウザーからサイトを開くと履歴を自動移行する。今回はmain直接push・マージ・本番デプロイを行わない。
 ### 2026-11-10 Claude Code — Rating推移の横軸を日付／回数で切り替え（`claude/trend-axis`）
 - 仕様変更：推移グラフに「日付／回数」の切り替えを追加。回数は各モードでの何回目か（0 = 最初のセッション前）を等間隔に並べる。選択は端末に保存（localStorage `reading-rating-trend-axis`、失敗時は日付）。
 - 変更：`lib/rating-trend.js`（各点に回数 n、`nMax`）、`src/app.js`（renderTrend）、`styles.css`。テスト追加。npm test 105件・E2E 34件成功（1回だけ原因不明の失敗が出たが、その後6回連続で成功し再現せず）。

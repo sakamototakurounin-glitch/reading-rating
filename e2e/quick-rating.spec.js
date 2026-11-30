@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { expectedAccuracy, updateRating, displayRating } from '../lib/rating.js';
 
 const KEY='reading-rating-state-v1';
 const bankPath=fileURLToPath(new URL('../data/banks/quick.json',import.meta.url));
@@ -92,7 +93,7 @@ test('legacy Long speed stays hidden, independent ratings persist and reset init
   await page.addInitScript(key=>{
     if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({internalRating:70,quickRating:22,longHistory:[{
       id:'old-long',date:'2026-01-01T00:00:00Z',title:'Legacy passage',originalPassage:'Legacy English passage.',
-      WPM:99,displayRatingBefore:69,displayRatingAfter:70,passageDifficulty:7,totalScore:20,summaryScore:8,summary:'以前の要約',unknownWords:[]
+      WPM:99,internalRatingBefore:69,internalRatingAfter:70,displayRatingBefore:69,displayRatingAfter:70,passageDifficulty:7,totalScore:20,summaryScore:8,summary:'以前の要約',unknownWords:[]
     }],quickHistory:[]}));
   },KEY);
   await page.goto('/');await page.locator('.profile-button').click();
@@ -104,7 +105,7 @@ test('legacy Long speed stays hidden, independent ratings persist and reset init
   await page.locator('[data-history="long"]').click();
   expect(await page.locator('.history-page').innerText()).not.toMatch(/WPM|Speed/);
   await page.locator('[data-history-detail]').click();
-  await expect(page.locator('.history-detail-page')).toContainText('Rating 69 → 70');
+  await expect(page.locator('.history-detail-page')).toContainText(`Rating 69 → ${displayRating(updateRating(69,20/25,expectedAccuracy(69,7)).newRating)}`);
   expect(await page.locator('.history-detail-page').innerText()).not.toMatch(/WPM|Speed|undefined|NaN/);
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).longHistory[0].WPM,KEY)).toBe(99);
   await page.locator('.profile-button').click();

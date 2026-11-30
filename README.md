@@ -24,10 +24,15 @@ Longの教材データも全1500問で正解4点・誤答0点に統一してい�
 
 Longは選択問題5問×4点＋要約10点＝30点満点です。要約は内部最大11点を切り捨て・上限10点にして加算します。文章RatingとユーザーRatingが一致すると期待率は2/3（20/30点）。初回倍率はありません。旧履歴は元の25点満点のまま保持します。選択問題の制限時間はQuick 60秒／Long 120秒、Long読書制限時間は60 WPM基準です。模範要約は250〜300字を目安にします。
 
+LongのRating変動上限は1回あたり±1.5です。期待率と更新係数7.5の計算式は変更していません。サイト起動時、localStorageとIndexedDBのLong履歴を統合し、残っている最古の内部開始Ratingから古い順に再計算します。変更対象はRating・期待率・表示Ratingだけで、点数・25/30点の満点・本文・回答・未知語・Quick Ratingはそのままです。削除済みの履歴は復元できません。
+
+移行済みの履歴には `ratingRuleVersion: long-cap-1.5-v1` を付け、再読み込みや履歴削除後に二重適用しません。変更前の各履歴のRating情報は `ratingMigrationOriginal`、元の現在Ratingは `longRatingMigration.originalInternalRating` に保存します。localStorageの保存失敗ではIndexedDBを更新せず、IndexedDB更新は単一トランザクションで実行し、失敗時はlocalStorageを元へ戻します。読み込み失敗や正確な再計算に必要な情報不足は、推測せずエラーと再試行を表示します。再計算が完了するまでセッションを開始できません。端末内のデータなので、公開反映後に同じブラウザーで開いたときに適用されます。
+
 ## Main structure
 
 - `lib/config.js`: 調整可能な定数
 - `lib/rating.js`: Rating計算
+- `lib/rating-history.js`: Long履歴の±1.5上限での再計算と変更前Ratingの保持
 - `lib/question-bank.js`: 固定バンク読込、IDベースの選択肢シャッフル、デッキとLongレベル抽選
 - `lib/quick.js`: Quick Rating更新と語数に応じた読書時間計算
 - `lib/storage.js`: localStorage永続化
