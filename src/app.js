@@ -4,6 +4,7 @@ import { RATING } from '../lib/config.js';
 import { quickReadingLimitSeconds, updateQuickRating } from '../lib/quick.js';
 import { QUESTION_LIMITS, longReadingLimitSeconds } from '../lib/assessment.js';
 import { loadLongTranslation, isBankTranslationId } from '../lib/translation.js';
+import { loadVocabulary, syncVocabulary, vocabularyTsv } from '../lib/vocabulary-list.js';
 import { buildTrend } from '../lib/rating-trend.js';
 import { LONG_SCORING, scoreLong, longScoreMax, longChoiceMax } from '../lib/long-scoring.js';
 import { addPassagesToHistory } from '../lib/passage-history.js';
@@ -33,7 +34,7 @@ async function initializeApp() {
     const hydrated=await hydrateHistory(loadState(),{strict:true});
     const migrated=recalculateLongHistory(hydrated);
     await persistLongRatingMigration(hydrated,migrated);
-    store=migrated; appReady=true; document.querySelector('.profile-button').disabled=false; renderHome();
+    store=migrated; syncVocabulary(store); appReady=true; document.querySelector('.profile-button').disabled=false; renderHome();
   } catch(error) {
     app.innerHTML=`<section class="generation-error" role="alert"><h1>履歴の更新を完了できませんでした</h1><p>${escapeHtml(error.message)}</p><p>点数・本文・回答は保持されています。</p><button class="primary-button dark" data-retry-history>再試行する</button></section>`;
     app.querySelector('[data-retry-history]').onclick=initializeApp;
@@ -391,9 +392,17 @@ function renderLoading(title,detail) { app.innerHTML=`<section class="loading-vi
 function renderProfile() {
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
   const quick=store.quickHistory; const long=store.longHistory;
-  app.innerHTML=`<section class="profile-page"><div class="profile-ratings" aria-label="モード別Rating"><div class="profile-rating" data-rating-mode="quick"><p>Quick Rating</p><strong>${displayRating(store.quickRating)}</strong></div><div class="profile-rating" data-rating-mode="long"><p>Long Rating</p><strong>${displayRating(store.internalRating)}</strong>${long.length<RATING.calibrationSessions?`<small>初回調整 ${long.length}/${RATING.calibrationSessions}</small>`:''}</div></div><button class="primary-button trend-button" data-trend>レーティングの推移 <span>→</span></button><div class="profile-links"><button class="primary-button" data-history="quick" data-mode="quick">Quick 履歴 <span>→</span></button><button class="primary-button" data-history="long" data-mode="long">Long 履歴 <span>→</span></button></div><details class="settings-panel"><summary>設定</summary><div class="settings-content"><div><strong>最初から始める</strong><p>履歴とRatingを削除し、初期Ratingの選択に戻ります。</p></div><button type="button" class="danger-button" data-reset>最初から</button><div class="reset-confirm" hidden><p>すべての学習データを削除します。元に戻せません。</p><button type="button" data-cancel-reset>キャンセル</button><button type="button" class="danger-button" data-confirm-reset>削除して最初から</button></div></div></details><button class="text-button profile-home" data-home>← ホーム</button></section>`;
-  app.querySelectorAll('[data-history]').forEach((button)=>button.onclick=()=>renderHistory(button.dataset.history)); app.querySelector('[data-trend]').onclick=renderTrend; app.querySelector('[data-home]').onclick=renderHome;
+  app.innerHTML=`<section class="profile-page"><div class="profile-ratings" aria-label="モード別Rating"><div class="profile-rating" data-rating-mode="quick"><p>Quick Rating</p><strong>${displayRating(store.quickRating)}</strong></div><div class="profile-rating" data-rating-mode="long"><p>Long Rating</p><strong>${displayRating(store.internalRating)}</strong>${long.length<RATING.calibrationSessions?`<small>初回調整 ${long.length}/${RATING.calibrationSessions}</small>`:''}</div></div><button class="primary-button trend-button" data-trend>レーティングの推移 <span>→</span></button><button class="primary-button trend-button" data-vocab-list>未知語リスト <span>→</span></button><div class="profile-links"><button class="primary-button" data-history="quick" data-mode="quick">Quick 履歴 <span>→</span></button><button class="primary-button" data-history="long" data-mode="long">Long 履歴 <span>→</span></button></div><details class="settings-panel"><summary>設定</summary><div class="settings-content"><div><strong>最初から始める</strong><p>履歴とRatingを削除し、初期Ratingの選択に戻ります。</p></div><button type="button" class="danger-button" data-reset>最初から</button><div class="reset-confirm" hidden><p>すべての学習データを削除します。元に戻せません。</p><button type="button" data-cancel-reset>キャンセル</button><button type="button" class="danger-button" data-confirm-reset>削除して最初から</button></div></div></details><button class="text-button profile-home" data-home>← ホーム</button></section>`;
+  app.querySelectorAll('[data-history]').forEach((button)=>button.onclick=()=>renderHistory(button.dataset.history)); app.querySelector('[data-trend]').onclick=renderTrend; app.querySelector('[data-vocab-list]').onclick=renderVocabList; app.querySelector('[data-home]').onclick=renderHome;
   const confirm=app.querySelector('.reset-confirm'); app.querySelector('[data-reset]').onclick=()=>{confirm.hidden=false;}; app.querySelector('[data-cancel-reset]').onclick=()=>{confirm.hidden=true;}; app.querySelector('[data-confirm-reset]').onclick=()=>{resetState(); void clearSessions(); localStorage.removeItem('reading-rating-input-mode');store={...defaultState,longHistory:[],quickHistory:[]};renderRatingSetup();};
+}
+
+function renderVocabList() {
+  const list=loadVocabulary(); const fmtDay=(iso)=>{const d=new Date(iso);return Number.isNaN(d.getTime())?'—':`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;};
+  const body=list.length?`<section class="vocab-card"><p class="eyebrow">${list.length} WORDS</p><ul>${list.map((v)=>`<li><b>${escapeHtml(v.word)}</b><span><em>基本義：</em>${escapeHtml(v.generalMeaning)}<strong class="vocab-example">${escapeHtml(v.exampleSentence||'')}</strong><small>${v.count}回・最終 ${fmtDay(v.lastSeen)}</small></span></li>`).join('')}</ul></section>`:'<p class="empty-row">まだ記録した単語はありません。</p>';
+  app.innerHTML=`<section class="history-page compact-history vocab-list-page"><header><p class="eyebrow">VOCABULARY</p><h1>未知語リスト</h1><p>${list.length}語（Quick・Long共通、重複なし）</p></header>${list.length?'<button class="primary-button" data-copy-vocab-list>Vocabstar用にコピー</button>':''}${body}<button class="text-button" data-profile>← プロフィール</button></section>`;
+  app.querySelector('[data-copy-vocab-list]')?.addEventListener('click',async(event)=>{const button=event.currentTarget;await navigator.clipboard.writeText(vocabularyTsv(list));button.textContent='コピーしました ✓';});
+  app.querySelector('[data-profile]').onclick=renderProfile;
 }
 
 function historyRatingText(record) {
