@@ -713,7 +713,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "For nearly thirty years, visitors to a shallow lowland lake could stand on its jetty and count the stones on the bottom. Then, within a single summer, the same water turned the color of pea soup, and it stayed that way for the following decade. There was no chemical spill and no new dam, only an ordinary season that differed slightly from the ones before it. The lake in this account is a composite, assembled from a pattern that ecologists have described in many shallow lakes, but the puzzle it poses is real: how can a system that changed so little suddenly change so much?"
+      "text": "For nearly thirty years, visitors to a shallow lowland lake could stand on its jetty and count the stones on the bottom. Then, within a single summer, the same water turned the color of pea soup, and it stayed that way for the following decade. There was no chemical spill and no new dam, only an ordinary season that differed slightly from the ones before it. Ecologists have described this pattern in many shallow lakes, and the puzzle it poses is real: how can a system that changed so little suddenly change so much?"
      },
      {
       "id": "p2",
@@ -935,7 +935,7 @@
    "domain_ja": "数理生物",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 786,
+   "word_count": 775,
    "sources": [
     "https://pubmed.ncbi.nlm.nih.gov/27907264/",
     "https://pubmed.ncbi.nlm.nih.gov/21236168/"
@@ -949,7 +949,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the year the fictional city of Marrowby was ranked first in its region for welfare efficiency, its caseworkers closed more files per person than staff in any comparable office. In the same year, the share of residents who came back for help within twelve months reached its highest level in a decade. Both figures came from the city's own records, and neither was disputed. The conundrum is how an office could become faster at finishing cases while the problems behind those cases seemed to last longer. Answering it requires working backward, one step at a time, from the outcome to the conditions that produced it."
+      "text": "In the year the city of Marrowby was ranked first in its region for welfare efficiency, its caseworkers closed more files per person than staff in any comparable office. In the same year, the share of residents who came back for help within twelve months reached its highest level in a decade. Both figures came from the city's own records, and neither was disputed. The conundrum is how an office could become faster at finishing cases while the problems behind those cases seemed to last longer. Answering it requires working backward, one step at a time, from the outcome to the conditions that produced it."
      },
      {
       "id": "p2",
@@ -1171,7 +1171,7 @@
    "domain_ja": "公共政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 781
+   "word_count": 780
   },
   {
    "id": "L5-006",
@@ -1416,7 +1416,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "The object sits on a low shelf in the storeroom of the Harlan Valley Museum, an invented institution used here to examine a real problem. It is a carved wooden vessel, roughly the length of a forearm, with a shallow bowl at one end and a handle shaped like a folded wing. Its catalogue card, written decades ago, offers two words, \"ceremonial ladle,\" and a blank space where its place of origin should be. Yet those two words already make a claim about what the object is, and it is not evident who was entitled to make that claim."
+      "text": "The object sits on a low shelf in the storeroom of the Harlan Valley Museum. It is a carved wooden vessel, roughly the length of a forearm, with a shallow bowl at one end and a handle shaped like a folded wing. Its catalogue card, written decades ago, offers two words, \"ceremonial ladle,\" and a blank space where its place of origin should be. Yet those two words already make a claim about what the object is, and it is not evident who was entitled to make that claim."
      },
      {
       "id": "p2",
@@ -1428,7 +1428,7 @@
      },
      {
       "id": "p4",
-      "text": "Other objects sit just as clearly on the opposite side. Imagine a mask in the same collection, carved with great care, too heavy to wear for long, and showing almost no signs of daily handling. Its value seems to lie in what it depicted and in the occasions on which it appeared. Between the pot and the mask, the classification appears to work well, and that apparent success is part of what gives the curator's judgment its authority."
+      "text": "Other objects sit just as clearly on the opposite side. Take a mask in the same collection, carved with great care, too heavy to wear for long, and showing almost no signs of daily handling. Its value seems to lie in what it depicted and in the occasions on which it appeared. Between the pot and the mask, the classification appears to work well, and that apparent success is part of what gives the curator's judgment its authority."
      },
      {
       "id": "p5",
@@ -1640,7 +1640,7 @@
    "domain_ja": "文化人類",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 760
+   "word_count": 750
   },
   {
    "id": "L5-008",
@@ -1650,7 +1650,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "A session log from an imagined clinical trial contains two entries that sit uncomfortably together. At 9:40 in the morning, the participant moved a cursor onto a target in under two seconds. At 4:15 that afternoon, the same intended movement sent the cursor drifting toward the opposite corner of the screen. The device is invented for this discussion: a neural interface that reads activity from electrodes over the brain's motor areas and translates it into cursor movement. Across several weeks of use, its accuracy had risen steadily. The afternoon entry suggests that the rise was concealing something."
+      "text": "A session log from a clinical trial contains two entries that sit uncomfortably together. At 9:40 in the morning, the participant moved a cursor onto a target in under two seconds. At 4:15 that afternoon, the same intended movement sent the cursor drifting toward the opposite corner of the screen. The device is a neural interface that reads activity from electrodes over the brain's motor areas and translates it into cursor movement. Across several weeks of use, its accuracy had risen steadily. The afternoon entry suggests that the rise was concealing something."
      },
      {
       "id": "p2",
@@ -1662,7 +1662,7 @@
      },
      {
       "id": "p4",
-      "text": "A different design gives priority to the second standard. Imagine a decoder restricted to a small set of features that engineers have chosen in advance because they are known to vary with the direction of attempted movement. Such a decoder changes only during scheduled recalibration sessions, and engineers can inspect how heavily it relies on each feature. Its peak accuracy would probably be lower, and it would require more frequent attention from staff. Its advantage lies elsewhere: when it fails, the failure can usually be traced to a particular input whose meaning is already understood."
+      "text": "A different design gives priority to the second standard. Consider a decoder restricted to a small set of features that engineers have chosen in advance because they are known to vary with the direction of attempted movement. Such a decoder changes only during scheduled recalibration sessions, and engineers can inspect how heavily it relies on each feature. Its peak accuracy would probably be lower, and it would require more frequent attention from staff. Its advantage lies elsewhere: when it fails, the failure can usually be traced to a particular input whose meaning is already understood."
      },
      {
       "id": "p5",
@@ -1678,7 +1678,7 @@
      },
      {
       "id": "p8",
-      "text": "Some conclusions from the imagined case are secure. Rising accuracy measured under narrow conditions is not evidence of reliability across the conditions of daily life, and a system that learns from whatever predicts success can absorb the user's state along with the user's intention. Other questions remain open. The case cannot show whether adaptive or fixed decoders are safer in general, nor how often hidden dependences of this kind occur in real devices. What it does show is that short-term performance and long-term safety call for different tests, including tests at the hours when users are most fatigued."
+      "text": "Some conclusions from this case are secure. Rising accuracy measured under narrow conditions is not evidence of reliability across the conditions of daily life, and a system that learns from whatever predicts success can absorb the user's state along with the user's intention. Other questions remain open. The case cannot show whether adaptive or fixed decoders are safer in general, nor how often hidden dependences of this kind occur in real devices. What it does show is that short-term performance and long-term safety call for different tests, including tests at the hours when users are most fatigued."
      }
     ]
    },
@@ -1839,7 +1839,7 @@
       "p7",
       "p8"
      ],
-     "stem": "Which claim does the passage treat as established by the imagined case?",
+     "stem": "Which claim does the passage treat as established by the case?",
      "choices": [
       {
        "id": "L5-008-Q5-c4",
@@ -1867,13 +1867,13 @@
       }
      ],
      "correct_choice_id": "L5-008-Q5-c2",
-     "stem_ja": "本文が、この架空の事例によって立証されたものとして扱っている主張はどれか。"
+     "stem_ja": "本文が、この事例によって立証されたものとして扱っている主張はどれか。"
     }
    ],
    "domain_ja": "神経工学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 787
+   "word_count": 781
   },
   {
    "id": "L5-009",
@@ -2365,7 +2365,7 @@
      },
      {
       "id": "p3",
-      "text": "Consider an invented case. A fictional excavation team working at an imaginary cemetery on a river terrace uncovers about sixty graves. Seven contain bronze ornaments, beads made from stone not found locally, and carefully finished vessels, while most of the others hold a single plain pot or nothing at all. The team's initial report concludes that the community was divided into a small hereditary elite, which controlled long-distance exchange, and a large population of ordinary farmers. Given the assumption described above, this is a reasonable first interpretation of the pattern the team observed."
+      "text": "Consider one case. An excavation team working at a cemetery on a river terrace uncovers about sixty graves. Seven contain bronze ornaments, beads made from stone not found locally, and carefully finished vessels, while most of the others hold a single plain pot or nothing at all. The team's initial report concludes that the community was divided into a small hereditary elite, which controlled long-distance exchange, and a large population of ordinary farmers. Given the assumption described above, this is a reasonable first interpretation of the pattern the team observed."
      },
      {
       "id": "p4",
@@ -2377,15 +2377,15 @@
      },
      {
       "id": "p6",
-      "text": "The evidence allows some of these explanations to be weighed against one another. Late-life wealth would predict a change in adult diet, which the chemical tests do not show. A ritual role would predict that the offerings form a recognizable set rather than an assortment of valuables, and in the imaginary cemetery the same vessel shape and ornament type recur in graves of men and women of different ages. This pattern favors separating ritual status from economic status. It does not exclude the possibility that mourners chose the objects, since a community might honor a ceremonial office through its funerals."
+      "text": "The evidence allows some of these explanations to be weighed against one another. Late-life wealth would predict a change in adult diet, which the chemical tests do not show. A ritual role would predict that the offerings form a recognizable set rather than an assortment of valuables, and at this cemetery the same vessel shape and ornament type recur in graves of men and women of different ages. This pattern favors separating ritual status from economic status. It does not exclude the possibility that mourners chose the objects, since a community might honor a ceremonial office through its funerals."
      },
      {
       "id": "p7",
-      "text": "None of this shows that grave goods never indicate wealth. At other sites, rich burials coincide with better health, with distinct diets, or with larger houses nearby, and in such cases the older reading remains well supported. The problem in the fictional cemetery was not that the assumption is always false. It was that the team treated a correlation found elsewhere as if it held automatically at their own site, without independent evidence that the objects and economic advantage went together there."
+      "text": "None of this shows that grave goods never indicate wealth. At other sites, rich burials coincide with better health, with distinct diets, or with larger houses nearby, and in such cases the older reading remains well supported. The problem at this cemetery was not that the assumption is always false. It was that the team treated a correlation found elsewhere as if it held automatically at their own site, without independent evidence that the objects and economic advantage went together there."
      },
      {
       "id": "p8",
-      "text": "What can be stated with confidence is therefore limited. At this imagined site, the richest graves do not identify people who lived easier lives, and a ritual distinction fits the evidence better than a hereditary economic elite. That revised account is itself provisional. Sixty graves form a small sample, poorly preserved bones may hide some conditions, and many hardships leave no mark on the skeleton at all. The clearest gain is a more exact statement of which conclusions depend on durable objects, which depend on bodies, and which neither kind of evidence can yet settle."
+      "text": "What can be stated with confidence is therefore limited. At this site, the richest graves do not identify people who lived easier lives, and a ritual distinction fits the evidence better than a hereditary economic elite. That revised account is itself provisional. Sixty graves form a small sample, poorly preserved bones may hide some conditions, and many hardships leave no mark on the skeleton at all. The clearest gain is a more exact statement of which conclusions depend on durable objects, which depend on bodies, and which neither kind of evidence can yet settle."
      }
     ]
    },
@@ -2397,7 +2397,7 @@
       "p2",
       "p3"
      ],
-     "stem": "Why did the fictional team's first interpretation seem reasonable at the time?",
+     "stem": "Why did the team's first interpretation seem reasonable at the time?",
      "choices": [
       {
        "id": "L5-011-Q1-c1",
@@ -2425,7 +2425,7 @@
       }
      ],
      "correct_choice_id": "L5-011-Q1-c3",
-     "stem_ja": "架空の発掘隊の最初の解釈が、その時点で妥当に思えたのはなぜか。"
+     "stem_ja": "発掘隊の最初の解釈が、その時点で妥当に思えたのはなぜか。"
     },
     {
      "id": "L5-011-Q2",
@@ -2579,7 +2579,7 @@
    "domain_ja": "考古学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 750
+   "word_count": 744
   },
   {
    "id": "L5-012",
@@ -2609,7 +2609,7 @@
      },
      {
       "id": "p6",
-      "text": "Comparing the routes by which rents rise helps separate these cases. Imagine, as an illustration, three districts in which rents increase by the same percentage. In the first, new employers arrive and raise local wages, so some existing residents share in the gains that drive up prices. In the second, nothing changes locally; demand spills over from a nearby job center while new construction is restricted, so residents pay more without earning more. In the third, a new rail line improves access, and tenants gain a tangible benefit while also paying for it through higher rent. The rent figures are identical, but the consequences for residents differ."
+      "text": "Comparing the routes by which rents rise helps separate these cases. Take three districts in which rents increase by the same percentage. In the first, new employers arrive and raise local wages, so some existing residents share in the gains that drive up prices. In the second, nothing changes locally; demand spills over from a nearby job center while new construction is restricted, so residents pay more without earning more. In the third, a new rail line improves access, and tenants gain a tangible benefit while also paying for it through higher rent. The rent figures are identical, but the consequences for residents differ."
      },
      {
       "id": "p7",
@@ -2810,7 +2810,7 @@
    "domain_ja": "都市経済",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 769,
+   "word_count": 766,
    "sources": [
     "https://www.nber.org/papers/w14981",
     "https://doi.org/10.1162/rest_a_01208"
@@ -3059,7 +3059,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Suppose a published study reports that students who spend ten minutes writing about their worries before an exam score higher than students who do not. A second team repeats the exercise with a new group and finds no difference. What, exactly, has been learned? The question sounds simple, and it is often answered quickly: the first result was false. Yet the answer depends on what the second study managed to hold constant, and on what the word \"replication\" is being asked to mean. The case here is hypothetical, but disagreements of this shape arise routinely in psychology, medicine, and other fields."
+      "text": "Suppose a published study reports that students who spend ten minutes writing about their worries before an exam score higher than students who do not. A second team repeats the exercise with a new group and finds no difference. What, exactly, has been learned? The question sounds simple, and it is often answered quickly: the first result was false. Yet the answer depends on what the second study managed to hold constant, and on what the word \"replication\" is being asked to mean. Disagreements of this shape arise routinely in psychology, medicine, and other fields."
      },
      {
       "id": "p2",
@@ -3281,7 +3281,7 @@
    "domain_ja": "研究方法",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 761,
+   "word_count": 755,
    "sources": [
     "https://www.nationalacademies.org/read/25303/chapter/8",
     "https://www.nationalacademies.org/read/25303/chapter/6"
@@ -3315,7 +3315,7 @@
      },
      {
       "id": "p6",
-      "text": "The turning point came when losses were divided by voyages. A simple illustration, using hypothetical numbers, shows the effect. Suppose one route produced forty claims over a decade but carried four thousand voyages, while another produced ten claims from two hundred voyages. Counted by claims, the first route looks four times as dangerous. Counted by losses per voyage, the second route is five times as risky. When reconstructed denominators were applied to real records, several crowded channels lost their reputation as the deadliest waters, and some quieter long-distance routes appeared considerably more hazardous than their small number of claims had suggested."
+      "text": "The turning point came when losses were divided by voyages. A simple illustration, using round numbers, shows the effect. Suppose one route produced forty claims over a decade but carried four thousand voyages, while another produced ten claims from two hundred voyages. Counted by claims, the first route looks four times as dangerous. Counted by losses per voyage, the second route is five times as risky. When reconstructed denominators were applied to real records, several crowded channels lost their reputation as the deadliest waters, and some quieter long-distance routes appeared considerably more hazardous than their small number of claims had suggested."
      },
      {
       "id": "p7",
@@ -3764,7 +3764,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In Harlow Vale, an invented district used here to illustrate a real dilemma, two figures from the same five-year period seem to point in different directions. After the local health authority offered free scans for a type of gland tumor to every adult over fifty, recorded diagnoses of that tumor nearly tripled. Over the same years, deaths attributed to the tumor stayed almost exactly where they had been before the program began. Officials who had promised that screening would save lives now faced a conundrum: had the program uncovered a hidden epidemic, or had it found something else?"
+      "text": "In the district of Harlow Vale, two figures from the same five-year period seem to point in different directions. After the local health authority offered free scans for a type of gland tumor to every adult over fifty, recorded diagnoses of that tumor nearly tripled. Over the same years, deaths attributed to the tumor stayed almost exactly where they had been before the program began. Officials who had promised that screening would save lives now faced a conundrum: had the program uncovered a hidden epidemic, or had it found something else?"
      },
      {
       "id": "p2",
@@ -3987,7 +3987,7 @@
    "domain_ja": "医療社会",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 769
+   "word_count": 762
   },
   {
    "id": "L5-018",
@@ -4017,7 +4017,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider an invented case, Northmere University, which decides to stop using ranking indicators in its own promotion reviews. Committees are asked instead to read a small number of each candidate's works, in whatever language they were written, and to judge their significance for the field. In the scenario imagined here, applications for internal funding for long-term projects rise within a few years, and the share of publications in the local language stops falling. Northmere's ranking position, meanwhile, slips marginally. The case illustrates how changing the institutional component can loosen the link between an external indicator and an individual's choices."
+      "text": "Consider Northmere University, which decides to stop using ranking indicators in its own promotion reviews. Committees are asked instead to read a small number of each candidate's works, in whatever language they were written, and to judge their significance for the field. In the scenario described here, applications for internal funding for long-term projects rise within a few years, and the share of publications in the local language stops falling. Northmere's ranking position, meanwhile, slips marginally. The case illustrates how changing the institutional component can loosen the link between an external indicator and an individual's choices."
      },
      {
       "id": "p7",
@@ -4222,7 +4222,7 @@
    "domain_ja": "教育制度",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 767
+   "word_count": 764
   },
   {
    "id": "L5-019",
@@ -4470,7 +4470,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Beside the front door of an old house in Marren Bay, an invented coastal town used here as an illustration, hangs a pair of heavy wooden storm shutters. Their hinges have rusted, and no one has closed them in years. When the house was built, its owner had no insurance against wind or flooding, so the shutters were a serious investment: a single storm could wipe out savings that had taken decades to accumulate. In that early period, each household carried its own risk, and careful preparation was the main defense anyone had."
+      "text": "Beside the front door of an old house in Marren Bay, a coastal town, hangs a pair of heavy wooden storm shutters. Their hinges have rusted, and no one has closed them in years. When the house was built, its owner had no insurance against wind or flooding, so the shutters were a serious investment: a single storm could wipe out savings that had taken decades to accumulate. In that early period, each household carried its own risk, and careful preparation was the main defense anyone had."
      },
      {
       "id": "p2",
@@ -4490,7 +4490,7 @@
      },
      {
       "id": "p6",
-      "text": "A comparison within the imagined town makes the change easier to see, though it cannot settle everything. Suppose that a few streets on a higher ridge never joined the fund because their owners had already paid off their houses. If those owners kept maintaining shutters and drains while insured neighbors did not, the difference would be consistent with the fund weakening precaution. Yet it would not isolate the fund's effect. Ridge houses flood less, and owners without mortgages may be older or more cautious for other reasons. The contrast points to a mechanism without measuring its size."
+      "text": "A comparison within the town makes the change easier to see, though it cannot settle everything. Suppose that a few streets on a higher ridge never joined the fund because their owners had already paid off their houses. If those owners kept maintaining shutters and drains while insured neighbors did not, the difference would be consistent with the fund weakening precaution. Yet it would not isolate the fund's effect. Ridge houses flood less, and owners without mortgages may be older or more cautious for other reasons. The contrast points to a mechanism without measuring its size."
      },
      {
       "id": "p7",
@@ -4502,7 +4502,7 @@
      },
      {
       "id": "p9",
-      "text": "The example, being invented, demonstrates a possible sequence rather than a measured one. What it shows is how behavior can shift as coverage spreads, even when no one acts carelessly on purpose. Whether accurate prices or shared protection should take priority is a separate judgment that the sequence itself cannot decide, one that depends on what a community believes it owes to residents whose risk grew partly through decisions they did not make."
+      "text": "The example demonstrates a possible sequence rather than a measured one. What it shows is how behavior can shift as coverage spreads, even when no one acts carelessly on purpose. Whether accurate prices or shared protection should take priority is a separate judgment that the sequence itself cannot decide, one that depends on what a community believes it owes to residents whose risk grew partly through decisions they did not make."
      }
     ]
    },
@@ -4694,7 +4694,7 @@
    "domain_ja": "経済学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 794
+   "word_count": 785
   },
   {
    "id": "L5-021",
@@ -4941,11 +4941,11 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Scholarship committees once relied predominantly on interviews, letters of recommendation, and the impressions of their members. Over time, many replaced or supplemented that judgment with points systems that assigned fixed values to grades, activities, and financial need. More recently, some organizations have experimented with statistical models that estimate how likely each applicant is to complete a degree. Each change was defended as making selection more consistent, since the same rules would apply to every file. Whether it also made selection fairer is a separate question, and a single hypothetical case can show why the two do not automatically coincide."
+      "text": "Scholarship committees once relied predominantly on interviews, letters of recommendation, and the impressions of their members. Over time, many replaced or supplemented that judgment with points systems that assigned fixed values to grades, activities, and financial need. More recently, some organizations have experimented with statistical models that estimate how likely each applicant is to complete a degree. Each change was defended as making selection more consistent, since the same rules would apply to every file. Whether it also made selection fairer is a separate question, and a single case can show why the two do not automatically coincide."
      },
      {
       "id": "p2",
-      "text": "Imagine a fictional foundation that awards two hundred scholarships each year. Its staff build a model that uses grades, course choices, and attendance records to predict whether an applicant will finish a degree within six years. For the purpose of this example, the applicants come from two kinds of schools: well-funded schools, which we can call Group A, and schools with fewer resources, which we can call Group B. Tested on past records, the model performs well overall. Applicants it rates highly usually do graduate, and those it rates low usually do not."
+      "text": "Consider a foundation that awards two hundred scholarships each year. Its staff build a model that uses grades, course choices, and attendance records to predict whether an applicant will finish a degree within six years. For the purpose of this example, the applicants come from two kinds of schools: well-funded schools, which we can call Group A, and schools with fewer resources, which we can call Group B. Tested on past records, the model performs well overall. Applicants it rates highly usually do graduate, and those it rates low usually do not."
      },
      {
       "id": "p3",
@@ -5163,7 +5163,7 @@
    "domain_ja": "AI倫理",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 765
+   "word_count": 763
   },
   {
    "id": "L5-023",
@@ -5411,7 +5411,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Can a company tell whether it is fulfilling its educational purpose by counting how many people use its product? Consider a hypothetical start-up, here called Lanternpath, that offers short online mathematics lessons for secondary-school students. In its second year, the number of registered users grew roughly tenfold, and investors lauded its momentum. In the same year, teachers who had recommended the service began to report that their students were completing more lessons while understanding less. Both observations describe the same company, and the question is which of them better indicates whether it is doing what it set out to do."
+      "text": "Can a company tell whether it is fulfilling its educational purpose by counting how many people use its product? Consider a start-up, here called Lanternpath, that offers short online mathematics lessons for secondary-school students. In its second year, the number of registered users grew roughly tenfold, and investors lauded its momentum. In the same year, teachers who had recommended the service began to report that their students were completing more lessons while understanding less. Both observations describe the same company, and the question is which of them better indicates whether it is doing what it set out to do."
      },
      {
       "id": "p2",
@@ -5634,7 +5634,7 @@
    "domain_ja": "経営",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 760
+   "word_count": 759
   },
   {
    "id": "L5-025",
@@ -5879,7 +5879,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "When a city bans an activity that many residents depend on, does the activity dwindle, or does it simply change form? Consider Marenta, a fictional coastal city where fruit stalls and phone-repair tables once lined the pavement outside the central bus station. Commuters knew exactly where to find an inexpensive charger or a bag of oranges. Two years after a new ordinance took effect, that pavement was largely clear. A visitor counting tables would conclude that the law had worked. Whether that conclusion holds depends on what such a count omits."
+      "text": "When a city bans an activity that many residents depend on, does the activity dwindle, or does it simply change form? Consider Marenta, a coastal city where fruit stalls and phone-repair tables once lined the pavement outside the central bus station. Commuters knew exactly where to find an inexpensive charger or a bag of oranges. Two years after a new ordinance took effect, that pavement was largely clear. A visitor counting tables would conclude that the law had worked. Whether that conclusion holds depends on what such a count omits."
      },
      {
       "id": "p2",
@@ -5907,7 +5907,7 @@
      },
      {
       "id": "p8",
-      "text": "What can be stated with confidence from this fictional case is limited. A law can reshape an informal market without ending it, and visible signs of compliance may reflect adaptation as much as abandonment. Whether a different design, such as permit zones located closer to customers, would have reduced hidden trade cannot be settled from the scenes described here. The case does suggest one question worth asking of any similar rule: when an activity disappears from view, has anyone checked where it might have gone, and who now bears its costs?"
+      "text": "What can be stated with confidence from this case is limited. A law can reshape an informal market without ending it, and visible signs of compliance may reflect adaptation as much as abandonment. Whether a different design, such as permit zones located closer to customers, would have reduced hidden trade cannot be settled from the scenes described here. The case does suggest one question worth asking of any similar rule: when an activity disappears from view, has anyone checked where it might have gone, and who now bears its costs?"
      }
     ]
    },
@@ -6102,7 +6102,7 @@
    "domain_ja": "法社会学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 784
+   "word_count": 782
   },
   {
    "id": "L5-027",
@@ -6349,7 +6349,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the first year of a job-coaching pilot in Calderford, a fictional city used here to illustrate a common statistical trap, 61 percent of the 120 participants were employed six months after enrolling. Among eligible residents who had never applied, the figure was 38 percent. The local newspaper reported the 23-point difference under the headline \"Coaching Works,\" and council members began discussing whether to offer the program to every unemployed resident. Before that decision, however, someone had to ask a narrower question: what, exactly, does a 23-point difference measure?"
+      "text": "In the first year of a job-coaching pilot in Calderford, 61 percent of the 120 participants were employed six months after enrolling. Among eligible residents who had never applied, the figure was 38 percent. The local newspaper reported the 23-point difference under the headline \"Coaching Works,\" and council members began discussing whether to offer the program to every unemployed resident. Before that decision, however, someone had to ask a narrower question: what, exactly, does a 23-point difference measure?"
      },
      {
       "id": "p2",
@@ -6572,7 +6572,7 @@
    "domain_ja": "社会科学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 755
+   "word_count": 744
   },
   {
    "id": "L5-029",
@@ -6816,7 +6816,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "On a studio wall at the Ostrow School of Art, a fictional institution imagined for this discussion, hangs a large print of a breaking wave. A second-year student, here called Mina, made it for an assignment titled \"Original Work.\" Its curling crest plainly echoes a widely reproduced Japanese woodblock print, but the fishing boats beneath it have become container ships, and the foam is assembled from printed shipping labels. A small note in the corner credits the earlier image. The faculty panel had to decide whether the work met the assignment, and its answer would shape how the school graded originality for years."
+      "text": "On a studio wall at the Ostrow School of Art hangs a large print of a breaking wave. A second-year student, here called Mina, made it for an assignment titled \"Original Work.\" Its curling crest plainly echoes a widely reproduced Japanese woodblock print, but the fishing boats beneath it have become container ships, and the foam is assembled from printed shipping labels. A small note in the corner credits the earlier image. The faculty panel had to decide whether the work met the assignment, and its answer would shape how the school graded originality for years."
      },
      {
       "id": "p2",
@@ -7038,7 +7038,7 @@
    "domain_ja": "教育哲学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 729
+   "word_count": 722
   },
   {
    "id": "L5-031",
@@ -7060,7 +7060,7 @@
      },
      {
       "id": "p4",
-      "text": "To examine such a pattern, consider a fictional science department, invented here for illustration. Its teachers began asking students, immediately after each lesson, to rate how well they understood the topic and then to write an explanation for a younger pupil. They recorded not only whether each explanation was correct but also where it broke down. The breakdowns clustered at transitions, such as the point where the sun's position had to be related to what an observer on Earth would see. Ratings, meanwhile, were highest after the smoothest presentations, regardless of how well students later explained the material."
+      "text": "To examine such a pattern, consider one school's science department. Its teachers began asking students, immediately after each lesson, to rate how well they understood the topic and then to write an explanation for a younger pupil. They recorded not only whether each explanation was correct but also where it broke down. The breakdowns clustered at transitions, such as the point where the sun's position had to be related to what an observer on Earth would see. Ratings, meanwhile, were highest after the smoothest presentations, regardless of how well students later explained the material."
      },
      {
       "id": "p5",
@@ -7072,7 +7072,7 @@
      },
      {
       "id": "p7",
-      "text": "These invented results should not be read as settling the matter. Two classes differ in many ways, and a single transfer task captures only one kind of understanding. The partners may also have taught one another facts that the review class never encountered, which would make the advantage a matter of extra information rather than of explaining itself. A fairer evaluation would vary the topics, compare more classes, and verify whether the difference persists over several weeks. What the comparison does suggest is narrower: confidence ratings and transfer performance can move in opposite directions, so one cannot stand in for the other."
+      "text": "These results should not be read as settling the matter. Two classes differ in many ways, and a single transfer task captures only one kind of understanding. The partners may also have taught one another facts that the review class never encountered, which would make the advantage a matter of extra information rather than of explaining itself. A fairer evaluation would vary the topics, compare more classes, and verify whether the difference persists over several weeks. What the comparison does suggest is narrower: confidence ratings and transfer performance can move in opposite directions, so one cannot stand in for the other."
      },
      {
       "id": "p8",
@@ -7161,7 +7161,7 @@
       "p6",
       "p7"
      ],
-     "stem": "Which conclusion does the author treat as supported by the comparison of the two fictional classes?",
+     "stem": "Which conclusion does the author treat as supported by the comparison of the two classes?",
      "choices": [
       {
        "id": "L5-031-Q3-c1",
@@ -7189,7 +7189,7 @@
       }
      ],
      "correct_choice_id": "L5-031-Q3-c4",
-     "stem_ja": "筆者は、二つの架空のクラスの比較によって、どの結論が支持されると扱っているか。"
+     "stem_ja": "筆者は、二つのクラスの比較によって、どの結論が支持されると扱っているか。"
     },
     {
      "id": "L5-031-Q4",
@@ -7272,7 +7272,7 @@
    "domain_ja": "心理学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 778
+   "word_count": 773
   },
   {
    "id": "L5-032",
@@ -7757,7 +7757,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Over the twentieth century, food packaging moved from glass, tin, and paper toward plastics that were light, cheap, and durable. Durability, once a selling point, gradually became a complaint, as discarded wrappers persisted in landfills, rivers, and coastlines. Consider a fictional firm, here called Larkfield Materials, that set out to reverse this history. Its engineers developed a film for snack bags that, under the right conditions, breaks down into water, carbon dioxide, and biomass. The bags were printed with a single word: compostable. What happened next in this invented case raises the question of what, exactly, such a label can promise."
+      "text": "Over the twentieth century, food packaging moved from glass, tin, and paper toward plastics that were light, cheap, and durable. Durability, once a selling point, gradually became a complaint, as discarded wrappers persisted in landfills, rivers, and coastlines. Consider a firm, here called Larkfield Materials, that set out to reverse this history. Its engineers developed a film for snack bags that, under the right conditions, breaks down into water, carbon dioxide, and biomass. The bags were printed with a single word: compostable. What happened next raises the question of what, exactly, such a label can promise."
      },
      {
       "id": "p2",
@@ -7785,7 +7785,7 @@
      },
      {
       "id": "p8",
-      "text": "Some conclusions are secure. The film's degradation depends on conditions, its label described the material's behavior in one setting, and whether it actually disappears depends on infrastructure as much as on chemistry. Other questions remain open in this fictional case, as they do in real ones: whether lower-temperature formulations can be made without weakening the film during use, how quickly breakdown would proceed in the open environment, and whether collection systems will expand widely enough. What the case does establish is that a material property is best understood as a relationship between a substance and the social systems that handle it."
+      "text": "Some conclusions are secure. The film's degradation depends on conditions, its label described the material's behavior in one setting, and whether it actually disappears depends on infrastructure as much as on chemistry. Other questions remain open here, as they do for many new materials: whether lower-temperature formulations can be made without weakening the film during use, how quickly breakdown would proceed in the open environment, and whether collection systems will expand widely enough. What the case does establish is that a material property is best understood as a relationship between a substance and the social systems that handle it."
      }
     ]
    },
@@ -7979,7 +7979,7 @@
    "domain_ja": "材料科学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 775
+   "word_count": 768
   },
   {
    "id": "L5-035",
@@ -8009,7 +8009,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider a hypothetical redesign experiment. Suppose one underground network replaced its mixed signs with a single consistent system, while a second, similar network left its signs unchanged but added large, distinctive landmarks, such as brightly colored walls and sculptures, at its main junctions. In such a study, first-time visitors in the first network might find their exits faster, while regular users in the second might report greater confidence. If these results occurred, they would support neither side completely. Each intervention would help a different group, suggesting that the original claim and the objection describe different users rather than contradicting each other."
+      "text": "Consider a possible redesign experiment. Suppose one underground network replaced its mixed signs with a single consistent system, while a second, similar network left its signs unchanged but added large, distinctive landmarks, such as brightly colored walls and sculptures, at its main junctions. In such a study, first-time visitors in the first network might find their exits faster, while regular users in the second might report greater confidence. If these results occurred, they would support neither side completely. Each intervention would help a different group, suggesting that the original claim and the objection describe different users rather than contradicting each other."
      },
      {
       "id": "p7",
@@ -8017,7 +8017,7 @@
      },
      {
       "id": "p8",
-      "text": "What can be concluded is therefore conditional. It is fairly evident that the maps people carry in their heads differ from the maps that authorities post on walls, and that regular users rely on the former. It is also clear that standardized signs matter most to those who lack personal knowledge of a space. Less certain is whether a sign system could be designed to work with landmarks rather than merely alongside them, for example by naming junctions after features that people already notice. That possibility remains untested, and the hypothetical experiment can only indicate where such a test might begin."
+      "text": "What can be concluded is therefore conditional. It is fairly evident that the maps people carry in their heads differ from the maps that authorities post on walls, and that regular users rely on the former. It is also clear that standardized signs matter most to those who lack personal knowledge of a space. Less certain is whether a sign system could be designed to work with landmarks rather than merely alongside them, for example by naming junctions after features that people already notice. That possibility remains untested, and the experiment described here can only indicate where such a test might begin."
      }
     ]
    },
@@ -8138,7 +8138,7 @@
      "evidence_paragraph_ids": [
       "p6"
      ],
-     "stem": "If the results imagined in the hypothetical experiment occurred, what would they indicate?",
+     "stem": "If the results described for the experiment occurred, what would they indicate?",
      "choices": [
       {
        "id": "L5-035-Q4-c2",
@@ -8166,7 +8166,7 @@
       }
      ],
      "correct_choice_id": "L5-035-Q4-c4",
-     "stem_ja": "架空の実験で想定された結果がもし実際に出たとしたら、それは何を示すことになるか。"
+     "stem_ja": "実験について述べられた結果がもし実際に出たとしたら、それは何を示すことになるか。"
     },
     {
      "id": "L5-035-Q5",
@@ -8209,7 +8209,7 @@
    "domain_ja": "都市文化",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 746
+   "word_count": 747
   },
   {
    "id": "L5-036",
@@ -8455,7 +8455,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Why would a town's unemployment rate fall after its largest employer closed? In the fictional town of Brackwell, that is what local records showed three years after its coal-fired power plant shut down. The plant had employed several hundred people directly and supported many more jobs indirectly. Most residents expected joblessness to rise sharply. Instead, the official rate dipped slightly below its level before the closure. Read alone, the figure suggests that fears about the closure were exaggerated. Tracing how it arose, starting from the figure and working backward, produces a less comfortable picture."
+      "text": "Why would a town's unemployment rate fall after its largest employer closed? In the town of Brackwell, that is what local records showed three years after its coal-fired power plant shut down. The plant had employed several hundred people directly and supported many more jobs indirectly. Most residents expected joblessness to rise sharply. Instead, the official rate dipped slightly below its level before the closure. Read alone, the figure suggests that fears about the closure were exaggerated. Tracing how it arose, starting from the figure and working backward, produces a less comfortable picture."
      },
      {
       "id": "p2",
@@ -8479,7 +8479,7 @@
      },
      {
       "id": "p7",
-      "text": "Could the same result have arisen through a different route? Imagine another hypothetical town where a similar plant closes but the local economy is more varied and a training center already operates nearby. Retraining there would probably reach more workers, and fewer people would need to leave or retire early. The unemployment rate might rise for a time and then fall, but for a different reason: because people found new work. The same figure could thus reflect either recovery or withdrawal from the labor market, and it cannot by itself show which has occurred."
+      "text": "Could the same result have arisen through a different route? Consider another town where a similar plant closes but the local economy is more varied and a training center already operates nearby. Retraining there would probably reach more workers, and fewer people would need to leave or retire early. The unemployment rate might rise for a time and then fall, but for a different reason: because people found new work. The same figure could thus reflect either recovery or withdrawal from the labor market, and it cannot by itself show which has occurred."
      },
      {
       "id": "p8",
@@ -8642,7 +8642,7 @@
       "p2",
       "p7"
      ],
-     "stem": "What does the hypothetical second town in paragraph 7 contribute to the argument?",
+     "stem": "What does the second town in paragraph 7 contribute to the argument?",
      "choices": [
       {
        "id": "L5-037-Q5-c2",
@@ -8670,13 +8670,13 @@
       }
      ],
      "correct_choice_id": "L5-037-Q5-c1",
-     "stem_ja": "第7段落の仮想の二つ目の町は、議論にどのように役立っているか。"
+     "stem_ja": "第7段落の二つ目の町は、議論にどのように役立っているか。"
     }
    ],
    "domain_ja": "エネルギー政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 789
+   "word_count": 787
   },
   {
    "id": "L5-038",
@@ -8686,7 +8686,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Why would residents reject a flood forecast that, by the engineers' own testing, was more accurate than the one it supplanted? The question arose in Corran Bridge, a hypothetical river town used here as an illustration. Its council adopted a new computer model that redrew the map of streets likely to flood in a severe storm. On paper the change was an improvement: run against records of past floods, the new model matched the observed water levels more closely than the old map had. Yet at the first public meeting, residents greeted the map with suspicion and, in several neighborhoods, open anger."
+      "text": "Why would residents reject a flood forecast that, by the engineers' own testing, was more accurate than the one it supplanted? The question arose in Corran Bridge, a river town. Its council adopted a new computer model that redrew the map of streets likely to flood in a severe storm. On paper the change was an improvement: run against records of past floods, the new model matched the observed water levels more closely than the old map had. Yet at the first public meeting, residents greeted the map with suspicion and, in several neighborhoods, open anger."
      },
      {
       "id": "p2",
@@ -8907,7 +8907,7 @@
    "domain_ja": "科学社会",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 750
+   "word_count": 744
   },
   {
    "id": "L5-039",
@@ -9383,7 +9383,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the reading room of the Kessel County Record Office, an invented regional archive used throughout this passage, one box holds the minutes of a nineteenth-century landowners' association, catalogued folder by folder with names, dates, and subjects. On a lower shelf, a bundle of letters written by domestic servants and seasonal laborers sits under a single line: \"Miscellaneous correspondence, undated.\" Both collections were scanned in the same digitization project. Online, a search for almost any local family name returns dozens of pages from the minutes and almost nothing from the letters. An appealing conclusion follows: the digital archive has amplified the biases of its old catalogue. It deserves testing before it is accepted."
+      "text": "In the reading room of the Kessel County Record Office, one box holds the minutes of a nineteenth-century landowners' association, catalogued folder by folder with names, dates, and subjects. On a lower shelf, a bundle of letters written by domestic servants and seasonal laborers sits under a single line: \"Miscellaneous correspondence, undated.\" Both collections were scanned in the same digitization project. Online, a search for almost any local family name returns dozens of pages from the minutes and almost nothing from the letters. An appealing conclusion follows: the digital archive has amplified the biases of its old catalogue. It deserves testing before it is accepted."
      },
      {
       "id": "p2",
@@ -9399,7 +9399,7 @@
      },
      {
       "id": "p5",
-      "text": "Other factors complicate the picture further. Handwritten letters are slower to read than typed minutes, so even researchers who find them may cite them less often. The letters also contain few surnames, because their writers usually referred to employers by title and signed with first names alone, so name searches would miss them under any catalogue. And the invented case includes at least one counterexample: a local historian who browsed the scanned images page by page located several letters and built a study around them. Amplification occurred, but it was not the only mechanism at work."
+      "text": "Other factors complicate the picture further. Handwritten letters are slower to read than typed minutes, so even researchers who find them may cite them less often. The letters also contain few surnames, because their writers usually referred to employers by title and signed with first names alone, so name searches would miss them under any catalogue. And the case includes at least one counterexample: a local historian who browsed the scanned images page by page located several letters and built a study around them. Amplification occurred, but it was not the only mechanism at work."
      },
      {
       "id": "p6",
@@ -9604,7 +9604,7 @@
    "domain_ja": "アーカイブ研究",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 739
+   "word_count": 730
   },
   {
    "id": "L5-042",
@@ -9614,7 +9614,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "On the wall of a small district office, in the hypothetical farming region used throughout this passage, hangs a chart of rainfall recorded at the town's weather station. For one season the line rises steadily, crossing the level that the local drought insurance contract treats as adequate. A farmer whose maize field lies on a slope some fifteen kilometers from the station looks at the same chart with frustration. Her rain came late and stopped early, and much of her crop withered before the grain could form. Her policy paid nothing, because by the measure written into the contract, there had been no drought."
+      "text": "On the wall of a small district office, in a farming region, hangs a chart of rainfall recorded at the town's weather station. For one season the line rises steadily, crossing the level that the local drought insurance contract treats as adequate. A farmer whose maize field lies on a slope some fifteen kilometers from the station looks at the same chart with frustration. Her rain came late and stopped early, and much of her crop withered before the grain could form. Her policy paid nothing, because by the measure written into the contract, there had been no drought."
      },
      {
       "id": "p2",
@@ -9626,7 +9626,7 @@
      },
      {
       "id": "p4",
-      "text": "A second scene, in the same imagined region, looks very different. Another farmer cultivates land a short walk from the station, on soil much like the ground beneath it. In a year when the rains largely failed, both the gauge and her field registered the shortfall. The payment arrived within weeks, before the next planting season, and she used it to buy seed instead of selling the goats she kept as savings. For her, the index behaved almost exactly like a measure of her own losses, and the contract did what its designers hoped."
+      "text": "A second scene, in the same region, looks very different. Another farmer cultivates land a short walk from the station, on soil much like the ground beneath it. In a year when the rains largely failed, both the gauge and her field registered the shortfall. The payment arrived within weeks, before the next planting season, and she used it to buy seed instead of selling the goats she kept as savings. For her, the index behaved almost exactly like a measure of her own losses, and the contract did what its designers hoped."
      },
      {
       "id": "p5",
@@ -9634,7 +9634,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider a fictional cooperative that offers its members two contracts. The first is inexpensive and pays according to total seasonal rainfall at the district station. The second costs roughly twice as much, uses rainfall during the critical growing weeks at several nearby points, and allows a field review when many members report losses that the index has missed. The second contract should produce fewer mismatches, but the review takes time, and the higher premium means that the poorest members are more likely to choose the first. Reducing basis risk, the comparison suggests, is possible, but it has a price, and that price is not borne equally."
+      "text": "Consider a cooperative that offers its members two contracts. The first is inexpensive and pays according to total seasonal rainfall at the district station. The second costs roughly twice as much, uses rainfall during the critical growing weeks at several nearby points, and allows a field review when many members report losses that the index has missed. The second contract should produce fewer mismatches, but the review takes time, and the higher premium means that the poorest members are more likely to choose the first. Reducing basis risk, the comparison suggests, is possible, but it has a price, and that price is not borne equally."
      },
      {
       "id": "p7",
@@ -9642,7 +9642,7 @@
      },
      {
       "id": "p8",
-      "text": "The two scenes and the cooperative's choice suggest a way to evaluate such products, though only within limits. The relevant question is not whether an index contract pays out on average, but how often it pays when a policyholder suffers a serious loss, and at what cost. Where the index matches farm conditions closely, a modest premium may buy meaningful protection. Where it does not, the same premium may buy a payment that arrives at the wrong time or not at all. The hypothetical cases cannot show how common either situation is in any real region."
+      "text": "The two scenes and the cooperative's choice suggest a way to evaluate such products, though only within limits. The relevant question is not whether an index contract pays out on average, but how often it pays when a policyholder suffers a serious loss, and at what cost. Where the index matches farm conditions closely, a modest premium may buy meaningful protection. Where it does not, the same premium may buy a payment that arrives at the wrong time or not at all. These cases cannot show how common either situation is in practice."
      }
     ]
    },
@@ -9764,7 +9764,7 @@
       "p5",
       "p6"
      ],
-     "stem": "What does the fictional cooperative's two-contract comparison suggest about reducing basis risk?",
+     "stem": "What does the cooperative's two-contract comparison suggest about reducing basis risk?",
      "choices": [
       {
        "id": "L5-042-Q4-c4",
@@ -9792,7 +9792,7 @@
       }
      ],
      "correct_choice_id": "L5-042-Q4-c2",
-     "stem_ja": "架空の農協による二つの契約の比較は、ベーシスリスクを減らすことについて何を示唆しているか。"
+     "stem_ja": "農協による二つの契約の比較は、ベーシスリスクを減らすことについて何を示唆しているか。"
     },
     {
      "id": "L5-042-Q5",
@@ -9836,7 +9836,7 @@
    "domain_ja": "農業経済",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 780,
+   "word_count": 770,
    "source": "World Bank, How to Measure Whether Index Insurance Provides Reliable Protection, Working Paper 7744."
   },
   {
@@ -10079,7 +10079,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "On the wall of the staff kitchen at a fictional insurance company, here called Halden Mutual, a chart appeared six months after the firm moved to a four-day working week. It showed a single line for average employee satisfaction, rising steadily from the month the change began. Managers pointed to it with some pride. A visitor reading the chart, however, could fairly ask what a single line conceals. Halden employs analysts who work mostly at screens and staff who serve customers in branches and on the phone. Had the new schedule worked for the company, or only for some of the people in it?"
+      "text": "On the wall of the staff kitchen at an insurance company, here called Halden Mutual, a chart appeared six months after the firm moved to a four-day working week. It showed a single line for average employee satisfaction, rising steadily from the month the change began. Managers pointed to it with some pride. A visitor reading the chart, however, could fairly ask what a single line conceals. Halden employs analysts who work mostly at screens and staff who serve customers in branches and on the phone. Had the new schedule worked for the company, or only for some of the people in it?"
      },
      {
       "id": "p2",
@@ -10302,7 +10302,7 @@
    "domain_ja": "労働経済",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 751
+   "word_count": 750
   },
   {
    "id": "L5-045",
@@ -10544,7 +10544,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the mid-twentieth century, a narrow lane traversing a farming plain was widened and paved to carry trucks between two market towns. Engineers left one long, gentle curve in place, because acquiring the land needed to cut across it would have cost more than it saved. Today drivers swing northward for several kilometers and then return, although the plain on either side looks flat. The road in this account is a composite, modeled on cases that historical geographers study in parts of Europe once under Roman rule. Why does a route bend where nothing seems to necessitate it?"
+      "text": "In the mid-twentieth century, a narrow lane traversing a farming plain was widened and paved to carry trucks between two market towns. Engineers left one long, gentle curve in place, because acquiring the land needed to cut across it would have cost more than it saved. Today drivers swing northward for several kilometers and then return, although the plain on either side looks flat. Historical geographers study cases like this in parts of Europe once under Roman rule. Why does a route bend where nothing seems to necessitate it?"
      },
      {
       "id": "p2",
@@ -10764,7 +10764,7 @@
    "domain_ja": "歴史地理",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 775,
+   "word_count": 766,
    "source": "Itiner-e: A high-resolution dataset of roads of the Roman Empire (Scientific Data, 2025); Roman land-surveying evidence summarized in The Writings of the Roman Land Surveyors, Archaeology Data Service."
   },
   {
@@ -10775,7 +10775,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "For most of its history, the fictional city of Lindmoor helped low-income tenants mainly by building public housing. As construction budgets shrank and waiting lists grew, the city council turned to a different tool: a subsidy paid toward the private rents of eligible households. The program expanded in stages, and within two decades it covered tens of thousands of households. Its supporters argued that a subsidy would let families choose where to live and reach far more people than new buildings ever could. The question that later occupied researchers was simpler to state than to answer: who, in the end, received the money?"
+      "text": "For most of its history, the city of Lindmoor helped low-income tenants mainly by building public housing. As construction budgets shrank and waiting lists grew, the city council turned to a different tool: a subsidy paid toward the private rents of eligible households. The program expanded in stages, and within two decades it covered tens of thousands of households. Its supporters argued that a subsidy would let families choose where to live and reach far more people than new buildings ever could. The question that later occupied researchers was simpler to state than to answer: who, in the end, received the money?"
      },
      {
       "id": "p2",
@@ -10998,7 +10998,7 @@
    "domain_ja": "政治経済",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 769
+   "word_count": 768
   },
   {
    "id": "L5-048",
@@ -11008,7 +11008,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Can the fat soaked into the wall of an ancient jar tell us what people cooked in it? The question is testable, at least in part. Unglazed pottery is porous, and when food is heated in it, some fats and oils are absorbed into the clay, where they can survive long after any visible trace has vanished. Chemists can extract these lipids from a fragment, identify their molecular components, and compare them with reference fats from known sources. Imagine, then, a single fragment of a cooking jar from an excavated house, sent to a laboratory with a simple request: identify the meal."
+      "text": "Can the fat soaked into the wall of an ancient jar tell us what people cooked in it? The question is testable, at least in part. Unglazed pottery is porous, and when food is heated in it, some fats and oils are absorbed into the clay, where they can survive long after any visible trace has vanished. Chemists can extract these lipids from a fragment, identify their molecular components, and compare them with reference fats from known sources. Consider, then, a single fragment of a cooking jar from an excavated house, sent to a laboratory with a simple request: identify the meal."
      },
      {
       "id": "p2",
@@ -11242,7 +11242,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "How much electricity did the players of Lumen League actually save? Lumen League, an energy-saving game invented for this discussion, read each household's smart meter during a baseline week at sign-up and then awarded points for every kilowatt-hour used below that baseline, ranking players on a public leaderboard. At the end of a three-month season, the app reported an average reduction of 18 percent. The utility's bills for the same homes, compared with the same months a year earlier, showed about 6 percent. Within two months of the season's end, even that difference had vanished."
+      "text": "How much electricity did the players of Lumen League actually save? Lumen League, an energy-saving game, read each household's smart meter during a baseline week at sign-up and then awarded points for every kilowatt-hour used below that baseline, ranking players on a public leaderboard. At the end of a three-month season, the app reported an average reduction of 18 percent. The utility's bills for the same homes, compared with the same months a year earlier, showed about 6 percent. Within two months of the season's end, even that difference had vanished."
      },
      {
       "id": "p2",
@@ -11466,7 +11466,7 @@
    "domain_ja": "行動科学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 778
+   "word_count": 774
   },
   {
    "id": "L5-050",

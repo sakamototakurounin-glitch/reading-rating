@@ -28,7 +28,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider a hypothetical aircraft maintenance team that introduces a double-check. After a senior technician completes an inspection, a second person reviews several components chosen in advance, however routine the job appears. Judged by average inspection time, the change looks wasteful: the second check usually finds nothing and adds minutes to every job. Judged by the number of unusual faults caught, it may look valuable, although a few months of records could not show whether those faults would otherwise have caused harm. The same procedure appears as a cost or as protection depending on the measure applied."
+      "text": "Suppose an aircraft maintenance team introduces a double-check. After a senior technician completes an inspection, a second person reviews several components chosen in advance, however routine the job appears. Judged by average inspection time, the change looks wasteful: the second check usually finds nothing and adds minutes to every job. Judged by the number of unusual faults caught, it may look valuable, although a few months of records could not show whether those faults would otherwise have caused harm. The same procedure appears as a cost or as protection depending on the measure applied."
      },
      {
       "id": "p7",
@@ -120,7 +120,7 @@
      "evidence_paragraph_ids": [
       "p6"
      ],
-     "stem": "What does the example of the hypothetical maintenance team establish?",
+     "stem": "What does the example of the maintenance team establish?",
      "choices": [
       {
        "id": "L4-001-Q3-c1",
@@ -148,7 +148,7 @@
       }
      ],
      "correct_choice_id": "L4-001-Q3-c4",
-     "stem_ja": "架空の整備チームの例は、何を立証しているか。"
+     "stem_ja": "整備チームの例は、何を立証しているか。"
     },
     {
      "id": "L4-001-Q4",
@@ -229,7 +229,7 @@
    "domain_ja": "認知科学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 679
+   "word_count": 677
   },
   {
    "id": "L4-002",
@@ -475,7 +475,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Suppose a distribution company reduces the stock held in its warehouses and, three years later, runs out of goods during a minor supply disruption. Did the reduction cause the shortage, and would the company have been better off keeping more? These questions sound simple, but answering them requires comparing what happened with something that did not happen. This passage examines an invented firm, which we will call Harlow Logistics, to show what such a comparison can establish and where it must stop."
+      "text": "Suppose a distribution company reduces the stock held in its warehouses and, three years later, runs out of goods during a minor supply disruption. Did the reduction cause the shortage, and would the company have been better off keeping more? These questions sound simple, but answering them requires comparing what happened with something that did not happen. This passage examines a firm, which we will call Harlow Logistics, to show what such a comparison can establish and where it must stop."
      },
      {
       "id": "p2",
@@ -697,7 +697,7 @@
    "domain_ja": "経済学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 715
+   "word_count": 714
   },
   {
    "id": "L4-004",
@@ -1180,7 +1180,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the first year after the fictional city of Halverton began charging drivers to enter its central district, two sets of numbers arrived on the same desk. Inside the charging zone, average weekday traffic had fallen noticeably, and buses crossing the center ran closer to schedule. Just outside the boundary, however, residents were counting more cars on streets that had once been quiet. The charge appeared to be working and failing at the same time, depending on where one looked. Explaining that pattern matters, because each explanation points toward a different response."
+      "text": "In the first year after the city of Halverton began charging drivers to enter its central district, two sets of numbers arrived on the same desk. Inside the charging zone, average weekday traffic had fallen noticeably, and buses crossing the center ran closer to schedule. Just outside the boundary, however, residents were counting more cars on streets that had once been quiet. The charge appeared to be working and failing at the same time, depending on where one looked. Explaining that pattern matters, because each explanation points toward a different response."
      },
      {
       "id": "p2",
@@ -1401,7 +1401,7 @@
    "domain_ja": "都市政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 737
+   "word_count": 736
   },
   {
    "id": "L4-007",
@@ -1646,7 +1646,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "The tray on the third shelf was the first sign that something was wrong. In the Larkfield Plant Laboratory, an invented example, twelve trays of bean seedlings were being measured every morning to compare two soil mixtures. By the third week, one tray, which happened to sit beside a warm air vent, held plants clearly taller than all the rest. To many researchers, this would look like a nuisance rather than a finding. A common view holds that a rigorous experiment is one that answers exactly the question it was designed to ask, and nothing else."
+      "text": "The tray on the third shelf was the first sign that something was wrong. In the Larkfield Plant Laboratory, twelve trays of bean seedlings were being measured every morning to compare two soil mixtures. By the third week, one tray, which happened to sit beside a warm air vent, held plants clearly taller than all the rest. To many researchers, this would look like a nuisance rather than a finding. A common view holds that a rigorous experiment is one that answers exactly the question it was designed to ask, and nothing else."
      },
      {
       "id": "p2",
@@ -1666,7 +1666,7 @@
      },
      {
       "id": "p6",
-      "text": "The follow-up study shows how the two positions can be brought together. Rather than rewriting the soil study around the surprise, the researchers designed a new experiment with temperature as its stated question. Trays of a single soil mixture were placed in chambers held at different temperatures, and the expected pattern was written down before the seedlings sprouted. In this hypothetical follow-up, growth again increased with warmth, though less sharply than on the vent shelf. The chance observation had suggested the question; only the planned experiment could decide whether it deserved an answer."
+      "text": "The follow-up study shows how the two positions can be brought together. Rather than rewriting the soil study around the surprise, the researchers designed a new experiment with temperature as its stated question. Trays of a single soil mixture were placed in chambers held at different temperatures, and the expected pattern was written down before the seedlings sprouted. In the follow-up, growth again increased with warmth, though less sharply than on the vent shelf. The chance observation had suggested the question; only the planned experiment could decide whether it deserved an answer."
      },
      {
       "id": "p7",
@@ -1674,7 +1674,7 @@
      },
      {
       "id": "p8",
-      "text": "What this invented case establishes is limited but clear. Chance supplied an observation the plan had not foreseen, and rigor made that observation credible enough to pursue and test. Some uncertainty remains. The second experiment showed that warmth affects growth under controlled conditions, but it did not explain why the effect near the vent was stronger, which might reflect drier air or uneven light. Nor can a single case show how often such surprises prove real. The firmer conclusion is narrower: a discovery made by accident still has to be confirmed on purpose."
+      "text": "What this case establishes is limited but clear. Chance supplied an observation the plan had not foreseen, and rigor made that observation credible enough to pursue and test. Some uncertainty remains. The second experiment showed that warmth affects growth under controlled conditions, but it did not explain why the effect near the vent was stronger, which might reflect drier air or uneven light. Nor can a single case show how often such surprises prove real. The firmer conclusion is narrower: a discovery made by accident still has to be confirmed on purpose."
      }
     ]
    },
@@ -1868,7 +1868,7 @@
    "domain_ja": "科学史",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 721
+   "word_count": 716
   },
   {
    "id": "L4-009",
@@ -1878,7 +1878,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "A metal sign at the corner of the harbor road in Veltmark, an imaginary coastal town, has been replaced twice in twenty years. The first version carried a single line in the national language. The second added, in letters of the same size, the name used by speakers of Orsan, a regional language that many older residents still spoke at home. The current sign keeps both names but no longer gives them equal space. Each version records a decision about whom the sign was meant to serve, and those decisions did not move in a straight line."
+      "text": "A metal sign at the corner of the harbor road in Veltmark, a coastal town, has been replaced twice in twenty years. The first version carried a single line in the national language. The second added, in letters of the same size, the name used by speakers of Orsan, a regional language that many older residents still spoke at home. The current sign keeps both names but no longer gives them equal space. Each version records a decision about whom the sign was meant to serve, and those decisions did not move in a straight line."
      },
      {
       "id": "p2",
@@ -2100,7 +2100,7 @@
    "domain_ja": "言語政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 712
+   "word_count": 711
   },
   {
    "id": "L4-010",
@@ -2350,7 +2350,7 @@
      },
      {
       "id": "p2",
-      "text": "Consider an invented example. In the fictional district of Harlow Vale, health officials responded to low vaccination rates by tripling the number of sites. They opened clinics in schools, pharmacies, and a community hall, extended evening hours, and removed the need for appointments. By any ordinary measure of access, the district improved quickly. A parent who once needed half a day to reach a clinic could now walk to one in minutes. Yet after several months, the share of residents who had been vaccinated had barely changed."
+      "text": "In the district of Harlow Vale, health officials responded to low vaccination rates by tripling the number of sites. They opened clinics in schools, pharmacies, and a community hall, extended evening hours, and removed the need for appointments. By any ordinary measure of access, the district improved quickly. A parent who once needed half a day to reach a clinic could now walk to one in minutes. Yet after several months, the share of residents who had been vaccinated had barely changed."
      },
      {
       "id": "p3",
@@ -2366,11 +2366,11 @@
      },
      {
       "id": "p6",
-      "text": "What changed the picture in the fictional district was a series of conversations organized by local leaders, including a pharmacist, two teachers, and the head of a residents' association. These meetings did not begin with persuasion. Instead, they invited people to say what worried them. Residents raised concerns about side effects, about an earlier occasion when a promised local service had been withdrawn, and about whether their questions would be answered honestly. Once these anxieties were stated openly, officials could see that many objections concerned residents' relationship with the institution rather than the vaccine alone."
+      "text": "What changed the picture in the district was a series of conversations organized by local leaders, including a pharmacist, two teachers, and the head of a residents' association. These meetings did not begin with persuasion. Instead, they invited people to say what worried them. Residents raised concerns about side effects, about an earlier occasion when a promised local service had been withdrawn, and about whether their questions would be answered honestly. Once these anxieties were stated openly, officials could see that many objections concerned residents' relationship with the institution rather than the vaccine alone."
      },
      {
       "id": "p7",
-      "text": "It is important to be careful about what this example supports. The conversations made worries visible, but the story does not show that dialogue alone would raise participation, or that the same leaders would be trusted elsewhere. Nor does it suggest that access stopped mattering; the new sites remained useful for residents who had already decided. Because Harlow Vale is invented, it illustrates a possible pattern rather than measuring how often that pattern occurs. Its value lies in separating two problems that a single participation figure tends to merge."
+      "text": "It is important to be careful about what this example supports. The conversations made worries visible, but the story does not show that dialogue alone would raise participation, or that the same leaders would be trusted elsewhere. Nor does it suggest that access stopped mattering; the new sites remained useful for residents who had already decided. Because it is a single district, Harlow Vale illustrates a possible pattern rather than measuring how often that pattern occurs. Its value lies in separating two problems that a single participation figure tends to merge."
      },
      {
       "id": "p8",
@@ -2568,7 +2568,7 @@
    "domain_ja": "公衆衛生",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 740,
+   "word_count": 736,
    "sources": [
     "https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/demand",
     "https://www.who.int/europe/health-topics/vaccines-and-immunization/increasing-and-sustaining-acceptance-of-and-demand-for-vaccination"
@@ -2590,7 +2590,7 @@
      },
      {
       "id": "p3",
-      "text": "Consider a fictional secondary school, which we will call Halden, where several tools fall clearly into the grid. In one classroom, a science teacher presses a button on a speaker and asks it to convert a measurement from inches to centimeters. The device sends her question to a server, returns the answer, and stops listening. This is a typical triggered, remote tool. The capture is brief and deliberate, and the people present know that it has happened, even if they cannot see what the server later does with the recording."
+      "text": "At a secondary school, which we will call Halden, several tools fall clearly into the grid. In one classroom, a science teacher presses a button on a speaker and asks it to convert a measurement from inches to centimeters. The device sends her question to a server, returns the answer, and stops listening. This is a typical triggered, remote tool. The capture is brief and deliberate, and the people present know that it has happened, even if they cannot see what the server later does with the recording."
      },
      {
       "id": "p4",
@@ -2804,7 +2804,7 @@
    "domain_ja": "技術倫理",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 729
+   "word_count": 727
   },
   {
    "id": "L4-013",
@@ -2814,7 +2814,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Over the first two hundred generations of an imagined laboratory culture, one kind of microbe steadily took over. At the start, two strains were present in roughly equal numbers in a flask of nutrient broth that was shaken constantly. One strain, which we will call the sprinter, divided quickly and consumed sugar at a high rate. The other, the sharer, grew more slowly because it spent part of its energy producing an enzyme that released extra food from material in the broth. By the end of the period, sharers had almost disappeared, and the result seemed to need little explanation."
+      "text": "Over the first two hundred generations of a laboratory culture, one kind of microbe steadily took over. At the start, two strains were present in roughly equal numbers in a flask of nutrient broth that was shaken constantly. One strain, which we will call the sprinter, divided quickly and consumed sugar at a high rate. The other, the sharer, grew more slowly because it spent part of its energy producing an enzyme that released extra food from material in the broth. By the end of the period, sharers had almost disappeared, and the result seemed to need little explanation."
      },
      {
       "id": "p2",
@@ -2838,11 +2838,11 @@
      },
      {
       "id": "p7",
-      "text": "This comparison has its own limits. If sprinters could enter sharer clusters easily, for example by gliding along surfaces or through cracks in the gel, they could exploit the enzyme from inside, and the clusters might collapse. A sudden supply of free sugar would also restore the sprinters' advantage, at least for a time. The imagined experiment shows that cooperation can persist; it does not show that cooperation will persist whenever a resource is shared. Its survival depends on keeping the benefits close to those who pay for them."
+      "text": "This comparison has its own limits. If sprinters could enter sharer clusters easily, for example by gliding along surfaces or through cracks in the gel, they could exploit the enzyme from inside, and the clusters might collapse. A sudden supply of free sugar would also restore the sprinters' advantage, at least for a time. The experiment shows that cooperation can persist; it does not show that cooperation will persist whenever a resource is shared. Its survival depends on keeping the benefits close to those who pay for them."
      },
      {
       "id": "p8",
-      "text": "What, then, did the first flask show? It showed that the sprinter was better suited to a shaken, well-supplied broth, not that it was the fitter organism in any general sense. The phrase \"survival of the fittest\" is often understood as a contest in which one type is simply superior. The comparison suggests instead that fitness describes a relationship between a type and its conditions. How often natural environments resemble the gel rather than the flask is a question this imagined example cannot answer. That the ranking can reverse, however, is something it demonstrates clearly."
+      "text": "What, then, did the first flask show? It showed that the sprinter was better suited to a shaken, well-supplied broth, not that it was the fitter organism in any general sense. The phrase \"survival of the fittest\" is often understood as a contest in which one type is simply superior. The comparison suggests instead that fitness describes a relationship between a type and its conditions. How often natural environments resemble the gel rather than the flask is a question this example cannot answer. That the ranking can reverse, however, is something it demonstrates clearly."
      }
     ]
    },
@@ -3036,7 +3036,7 @@
    "domain_ja": "進化生物",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 730,
+   "word_count": 727,
    "sources": [
     "https://onlinelibrary.wiley.com/doi/10.1111/jeb.12437"
    ]
@@ -3069,7 +3069,7 @@
      },
      {
       "id": "p6",
-      "text": "Comparing two versions of one passage helps, though only within limits. Imagine an invented novel in which a grieving father describes his son's empty room and uses the same short phrase four times. One translator varies the wording to avoid repetition; another keeps the phrase unchanged. Readers of the second version are more likely to notice the father's fixation, while readers of the first may find the passage more graceful. The comparison shows that the two choices produce different effects. It cannot by itself show which version is more faithful, because that depends on what fidelity is supposed to preserve."
+      "text": "Comparing two versions of one passage helps, though only within limits. Imagine a novel in which a grieving father describes his son's empty room and uses the same short phrase four times. One translator varies the wording to avoid repetition; another keeps the phrase unchanged. Readers of the second version are more likely to notice the father's fixation, while readers of the first may find the passage more graceful. The comparison shows that the two choices produce different effects. It cannot by itself show which version is more faithful, because that depends on what fidelity is supposed to preserve."
      },
      {
       "id": "p7",
@@ -3162,7 +3162,7 @@
      "evidence_paragraph_ids": [
       "p6"
      ],
-     "stem": "What does the comparison of the two translations of the invented novel establish?",
+     "stem": "What does the comparison of the two translations of the novel establish?",
      "choices": [
       {
        "id": "L4-014-Q3-c4",
@@ -3190,7 +3190,7 @@
       }
      ],
      "correct_choice_id": "L4-014-Q3-c1",
-     "stem_ja": "架空の小説の二つの訳の比較によって、何が立証されるか。"
+     "stem_ja": "小説の二つの訳の比較によって、何が立証されるか。"
     },
     {
      "id": "L4-014-Q4",
@@ -3271,7 +3271,7 @@
    "domain_ja": "文学",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 726,
+   "word_count": 725,
    "sources": [
     "https://www.jstage.jst.go.jp/article/istk/5/0/5_0512/_article/-char/ja/"
    ]
@@ -3519,7 +3519,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "When a neighborhood project attracts few volunteers from the people it is meant to serve, does that show that those residents care less about their surroundings? The question can be checked rather than assumed, because a lack of interest and a lack of opportunity should leave different traces. Consider a fictional case: a redevelopment district called Fenwick Yards, where a city-funded program invited the public to help plant street trees, repaint a community hall, and staff a weekly tool library."
+      "text": "When a neighborhood project attracts few volunteers from the people it is meant to serve, does that show that those residents care less about their surroundings? The question can be checked rather than assumed, because a lack of interest and a lack of opportunity should leave different traces. Consider a redevelopment district called Fenwick Yards, where a city-funded program invited the public to help plant street trees, repaint a community hall, and staff a weekly tool library."
      },
      {
       "id": "p2",
@@ -3742,7 +3742,7 @@
    "domain_ja": "社会学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 671
+   "word_count": 668
   },
   {
    "id": "L4-017",
@@ -4457,7 +4457,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In late summer, a visitor to Halden, an imaginary farming valley invented for this discussion, would notice something unusual. Almost every wheat field stood at the same height, and almost all of them turned gold in the same week. Twenty years earlier the view had been a patchwork, with local varieties ripening at different times on different farms. Then a high-yielding variety, called Line 7 here, was introduced, and within a decade nearly every farmer had switched to it. The even, golden landscape looked like the visible signature of success."
+      "text": "In late summer, a visitor to Halden, a farming valley, would notice something unusual. Almost every wheat field stood at the same height, and almost all of them turned gold in the same week. Twenty years earlier the view had been a patchwork, with local varieties ripening at different times on different farms. Then a high-yielding variety, called Line 7 here, was introduced, and within a decade nearly every farmer had switched to it. The even, golden landscape looked like the visible signature of success."
      },
      {
       "id": "p2",
@@ -4679,7 +4679,7 @@
    "domain_ja": "農業政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 715
+   "word_count": 710
   },
   {
    "id": "L4-021",
@@ -4689,7 +4689,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Behind the return desk of the Alder Street Library, a fictional branch invented for this discussion, sits a small tin labeled for late fees. Until last spring the tin did not exist. The staff introduced a charge of a few cents per day after noticing that popular books often came back weeks late, leaving waiting lists to grow. From the librarians' side, the reasoning seemed modest and fair. Borrowers who kept books too long imposed a cost on others, and a small fee would remind them of it without punishing anyone severely."
+      "text": "Behind the return desk of the Alder Street Library sits a small tin labeled for late fees. Until last spring the tin did not exist. The staff introduced a charge of a few cents per day after noticing that popular books often came back weeks late, leaving waiting lists to grow. From the librarians' side, the reasoning seemed modest and fair. Borrowers who kept books too long imposed a cost on others, and a small fee would remind them of it without punishing anyone severely."
      },
      {
       "id": "p2",
@@ -4717,7 +4717,7 @@
      },
      {
       "id": "p8",
-      "text": "What the tin on the desk does show is narrower but still useful. A price is not only a cost added to a decision; it can also carry a message about what kind of situation people are in. In this imagined library, that message seems to have weakened the very expectation the fee was meant to reinforce. Whether the same pattern would appear with larger fees, other services, or different communities remains open. The case does not show that fees generally backfire, only that their effect cannot be predicted from their amount alone."
+      "text": "What the tin on the desk does show is narrower but still useful. A price is not only a cost added to a decision; it can also carry a message about what kind of situation people are in. In this library, that message seems to have weakened the very expectation the fee was meant to reinforce. Whether the same pattern would appear with larger fees, other services, or different communities remains open. The case does not show that fees generally backfire, only that their effect cannot be predicted from their amount alone."
      }
     ]
    },
@@ -4912,7 +4912,7 @@
    "domain_ja": "行動経済",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 745
+   "word_count": 737
   },
   {
    "id": "L4-022",
@@ -4922,7 +4922,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "The report fit on a single page, and its headline number was reassuring. Six months after the fictional Wrenfield General Hospital began using an AI tool to help read chest scans, the tool agreed with confirmed diagnoses in the great majority of cases. Beneath that figure, however, one radiologist noticed something the summary did not show. Among patients from one small group, whose scans made up only a few percent of the total, missed diagnoses appeared to have become more frequent. How could a system look so good overall while seemingly doing worse for some patients?"
+      "text": "The report fit on a single page, and its headline number was reassuring. Six months after Wrenfield General Hospital began using an AI tool to help read chest scans, the tool agreed with confirmed diagnoses in the great majority of cases. Beneath that figure, however, one radiologist noticed something the summary did not show. Among patients from one small group, whose scans made up only a few percent of the total, missed diagnoses appeared to have become more frequent. How could a system look so good overall while seemingly doing worse for some patients?"
      },
      {
       "id": "p2",
@@ -5143,7 +5143,7 @@
    "domain_ja": "医療技術",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 704
+   "word_count": 702
   },
   {
    "id": "L4-023",
@@ -5408,7 +5408,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider an imaginary suburban city, Westmere, that widened its main commuter road while leaving a parallel road unchanged. In the first year, travel times on the widened road fell sharply. Over the next eight years, traffic on it rose much faster than on the parallel road, and peak travel times gradually returned almost to their earlier level. The comparison supports the objection, because the extra traffic appeared where capacity was added. It does not settle everything, however. Some of the extra traffic came from new housing along the widened road, which might have been built even without the project, and the comparison alone cannot separate those causes."
+      "text": "Westmere, a suburban city, widened its main commuter road while leaving a parallel road unchanged. In the first year, travel times on the widened road fell sharply. Over the next eight years, traffic on it rose much faster than on the parallel road, and peak travel times gradually returned almost to their earlier level. The comparison supports the objection, because the extra traffic appeared where capacity was added. It does not settle everything, however. Some of the extra traffic came from new housing along the widened road, which might have been built even without the project, and the comparison alone cannot separate those causes."
      },
      {
       "id": "p7",
@@ -5607,7 +5607,7 @@
    "domain_ja": "交通工学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 715
+   "word_count": 712
   },
   {
    "id": "L4-025",
@@ -5617,11 +5617,11 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In 1924 a regional museum, given here the fictional name of the Elmwick Museum, bought a carved wooden staff from a trader who had travelled along the Oru River. The museum's register recorded the price, the trader's name, and a brief description: \"ceremonial staff, maker unknown.\" For more than half a century the staff stood in a glass case in the main hall. Curators regarded it as a well-documented acquisition. The purchase had been legal, and the object was carefully kept."
+      "text": "In 1924 a regional museum, which we will call the Elmwick Museum, bought a carved wooden staff from a trader who had travelled along the Oru River. The museum's register recorded the price, the trader's name, and a brief description: \"ceremonial staff, maker unknown.\" For more than half a century the staff stood in a glass case in the main hall. Curators regarded it as a well-documented acquisition. The purchase had been legal, and the object was carefully kept."
      },
      {
       "id": "p2",
-      "text": "The conditions surrounding the staff changed gradually rather than all at once. Over the following decades, museum associations in many countries revised their codes of practice, and public debate grew about objects removed from communities under unequal circumstances. Then, in this fictional account, visitors from the Oru River communities recognized the staff during a school trip. They explained that it was not a decorative item but a sacred object, entrusted to a line of keepers and not meant to be seen by outsiders. They asked for it to be returned."
+      "text": "The conditions surrounding the staff changed gradually rather than all at once. Over the following decades, museum associations in many countries revised their codes of practice, and public debate grew about objects removed from communities under unequal circumstances. Then visitors from the Oru River communities recognized the staff during a school trip. They explained that it was not a decorative item but a sacred object, entrusted to a line of keepers and not meant to be seen by outsiders. They asked for it to be returned."
      },
      {
       "id": "p3",
@@ -5645,7 +5645,7 @@
      },
      {
       "id": "p8",
-      "text": "Several facts about this fictional case can be stated plainly. The staff changed location, the rules governing it changed, and the museum's records became more accurate. Whether these changes represent a loss for the museum or the fulfillment of its purpose is a matter of interpretation, and the answer depends on what one believes a museum exists to do. If its main task is to hold objects, the museum gave something up. If its task is to care for objects and the knowledge attached to them, it may have done that task more completely by letting the staff go."
+      "text": "Several facts about this case can be stated plainly. The staff changed location, the rules governing it changed, and the museum's records became more accurate. Whether these changes represent a loss for the museum or the fulfillment of its purpose is a matter of interpretation, and the answer depends on what one believes a museum exists to do. If its main task is to hold objects, the museum gave something up. If its task is to care for objects and the knowledge attached to them, it may have done that task more completely by letting the staff go."
      }
     ]
    },
@@ -5838,7 +5838,7 @@
    "domain_ja": "博物館学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 724
+   "word_count": 717
   },
   {
    "id": "L4-026",
@@ -5852,7 +5852,7 @@
      },
      {
       "id": "p2",
-      "text": "The result is real, but it is easy to describe it too broadly. Not every old file has failed; in this imagined collection, most of the photographs survived. Nor does digital information simply rot the way paper does. The failures are of two different kinds. In the scrambled documents, the stored data may be perfectly intact while no available program knows how to interpret it. On the faulty disc, the interpretation would be easy, but the data itself has been damaged or cannot be retrieved. Treating these as one problem hides the causes that produced each."
+      "text": "The result is real, but it is easy to describe it too broadly. Not every old file has failed; in this collection, most of the photographs survived. Nor does digital information simply rot the way paper does. The failures are of two different kinds. In the scrambled documents, the stored data may be perfectly intact while no available program knows how to interpret it. On the faulty disc, the interpretation would be easy, but the data itself has been damaged or cannot be retrieved. Treating these as one problem hides the causes that produced each."
      },
      {
       "id": "p3",
@@ -6070,7 +6070,7 @@
    "domain_ja": "情報科学",
    "fictional_case": false,
    "status": "regenerated_from_guide",
-   "word_count": 730,
+   "word_count": 729,
    "sources": [
     "https://www.archives.gov/files/preservation/digital-preservation/digital-preservation-strategy-2022-2026.pdf",
     "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf"
@@ -6084,7 +6084,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Does explaining an idea to a classmate improve the explainer's own understanding, or does it merely display what the explainer already knew? Picture an ordinary moment in a fictional first-year statistics seminar. A student named Ines is asked to explain to a partner why the average of a sample tends to vary less than individual measurements. She begins confidently, repeats the rule from the textbook, and then stops when her partner asks why larger samples should matter. After a pause, she tries a small example with dice, and halfway through it, the reason becomes clear to her as well."
+      "text": "Does explaining an idea to a classmate improve the explainer's own understanding, or does it merely display what the explainer already knew? Picture an ordinary moment in a first-year statistics seminar. A student named Ines is asked to explain to a partner why the average of a sample tends to vary less than individual measurements. She begins confidently, repeats the rule from the textbook, and then stops when her partner asks why larger samples should matter. After a pause, she tries a small example with dice, and halfway through it, the reason becomes clear to her as well."
      },
      {
       "id": "p2",
@@ -6104,15 +6104,15 @@
      },
      {
       "id": "p6",
-      "text": "To see whether the pattern extends beyond one seminar, imagine that a fictional institution, Calder University, tested students in several introductory courses before and after a term that included regular peer explanation. Students who often served as explainers improved more on questions asking them to justify rules than on questions asking them to recall definitions. On recall questions, they did about as well as classmates who mostly listened. The comparison is suggestive, but it has an obvious weakness: the students who volunteered to explain may already have been more engaged."
+      "text": "To see whether the pattern extends beyond one seminar, look at Calder University, which tested students in several introductory courses before and after a term that included regular peer explanation. Students who often served as explainers improved more on questions asking them to justify rules than on questions asking them to recall definitions. On recall questions, they did about as well as classmates who mostly listened. The comparison is suggestive, but it has an obvious weakness: the students who volunteered to explain may already have been more engaged."
      },
      {
       "id": "p7",
-      "text": "Even taken at face value, these imagined results would support only a limited generalization. Explaining appears to help most when the material involves reasons and connections, when listeners ask genuine questions, and when explainers begin with partial rather than complete or absent understanding. It offers less obvious advantage for memorizing isolated facts. Because the comparison did not assign students to roles at random, it also cannot show on its own that explaining caused the gains rather than merely accompanying them."
+      "text": "Even taken at face value, these results would support only a limited generalization. Explaining appears to help most when the material involves reasons and connections, when listeners ask genuine questions, and when explainers begin with partial rather than complete or absent understanding. It offers less obvious advantage for memorizing isolated facts. Because the comparison did not assign students to roles at random, it also cannot show on its own that explaining caused the gains rather than merely accompanying them."
      },
      {
       "id": "p8",
-      "text": "Returning to Ines clarifies the principle her moment illustrates. Remembering a rule and being able to rebuild its reasoning are different achievements, and explaining to someone else is one setting in which the second can be practiced. Teaching does not automatically turn into learning; it tends to do so when the explainer meets a gap and has to repair it. Whether peer explanation is the most efficient way to create such moments is a question that neither the seminar nor the imagined comparison can settle."
+      "text": "Returning to Ines clarifies the principle her moment illustrates. Remembering a rule and being able to rebuild its reasoning are different achievements, and explaining to someone else is one setting in which the second can be practiced. Teaching does not automatically turn into learning; it tends to do so when the explainer meets a gap and has to repair it. Whether peer explanation is the most efficient way to create such moments is a question that neither the seminar nor the comparison can settle."
      }
     ]
    },
@@ -6308,7 +6308,7 @@
    "domain_ja": "教育",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 694
+   "word_count": 689
   },
   {
    "id": "L4-028",
@@ -6554,7 +6554,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In an imagined upland district called Veral, two villages sit on either side of the same forested ridge. In the first, a dozen residents walk the forest edge each week, recording fresh stumps and reporting fires, and each receives a monthly payment from a regional conservation program. In the second, a smaller group of older residents walks a similar route without any payment, as members of their families have done for generations. On a given morning, the two patrols look almost identical. Whether they are the same kind of activity is a different question."
+      "text": "In an upland district called Veral, two villages sit on either side of the same forested ridge. In the first, a dozen residents walk the forest edge each week, recording fresh stumps and reporting fires, and each receives a monthly payment from a regional conservation program. In the second, a smaller group of older residents walks a similar route without any payment, as members of their families have done for generations. On a given morning, the two patrols look almost identical. Whether they are the same kind of activity is a different question."
      },
      {
       "id": "p2",
@@ -6574,7 +6574,7 @@
      },
      {
       "id": "p6",
-      "text": "A fictional follow-up in Veral's municipality shows what this might look like. Suppose the regional program ends after five years, and surveyors return two years later. In the paid village, patrols have largely stopped, and several residents say that protecting the forest is now the government's task. In the unpaid village, the walks continue much as before. This contrast suggests that the payments did not build lasting commitment in the first village. It cannot show, however, that they destroyed a commitment that existed beforehand, since no one recorded how residents there behaved before the program began."
+      "text": "A possible follow-up in Veral's municipality shows what this might look like. Suppose the regional program ends after five years, and surveyors return two years later. In the paid village, patrols have largely stopped, and several residents say that protecting the forest is now the government's task. In the unpaid village, the walks continue much as before. This contrast suggests that the payments did not build lasting commitment in the first village. It cannot show, however, that they destroyed a commitment that existed beforehand, since no one recorded how residents there behaved before the program began."
      },
      {
       "id": "p7",
@@ -6774,7 +6774,7 @@
    "domain_ja": "環境政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 722
+   "word_count": 721
   },
   {
    "id": "L4-030",
@@ -6784,7 +6784,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Last spring, the team at Linden Ridge, a fictional research institute described here for illustration, held two results on the same question. A small pilot experiment from the previous year had suggested that a compound the team called LR-4 reduced inflammation in cultured cells by a noticeable margin. A larger and more carefully controlled experiment found no difference between treated and untreated cells. It was tempting to draw a quick conclusion: LR-4 simply does not work, and a report that nothing happened would interest almost no one."
+      "text": "Last spring, the team at Linden Ridge, a research institute, held two results on the same question. A small pilot experiment from the previous year had suggested that a compound the team called LR-4 reduced inflammation in cultured cells by a noticeable margin. A larger and more carefully controlled experiment found no difference between treated and untreated cells. It was tempting to draw a quick conclusion: LR-4 simply does not work, and a report that nothing happened would interest almost no one."
      },
      {
       "id": "p2",
@@ -7005,7 +7005,7 @@
    "domain_ja": "科学倫理",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 684
+   "word_count": 679
   },
   {
    "id": "L4-031",
@@ -7269,7 +7269,7 @@
      },
      {
       "id": "p6",
-      "text": "An invented case helps to separate them. Suppose a school district, which we will call Marlow County, must choose between two lunch menus. Menu A was assembled by selecting, item by item, the products with the lowest sodium and sugar figures, and it relies heavily on packaged foods. Menu B scores slightly worse on those lines but includes more dishes prepared in the school kitchen and a wider range of vegetables and grains across the week. The committee members read every label correctly. If they still disagree about which menu is better, misreading cannot be the reason; the disagreement concerns what the labels fail to capture."
+      "text": "A concrete case helps to separate them. Suppose a school district, which we will call Marlow County, must choose between two lunch menus. Menu A was assembled by selecting, item by item, the products with the lowest sodium and sugar figures, and it relies heavily on packaged foods. Menu B scores slightly worse on those lines but includes more dishes prepared in the school kitchen and a wider range of vegetables and grains across the week. The committee members read every label correctly. If they still disagree about which menu is better, misreading cannot be the reason; the disagreement concerns what the labels fail to capture."
      },
      {
       "id": "p7",
@@ -7484,7 +7484,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "The mirror arrived at Carrow Peak on the back of a slow truck, wrapped like a fragile painting. Carrow Peak is an imaginary mountain observatory, but the scene is a familiar one: when a large new telescope is unveiled, attention settles on the size of its mirror. A wider mirror gathers more light, and more light allows fainter and more distant objects to be studied. It seems natural to expect that the observatory with the biggest instrument will also produce the most valuable science. Whether that expectation holds depends, however, on what we mean by valuable and how we choose to measure it."
+      "text": "The mirror arrived at Carrow Peak on the back of a slow truck, wrapped like a fragile painting. Carrow Peak is a mountain observatory, and the scene is a familiar one: when a large new telescope is unveiled, attention settles on the size of its mirror. A wider mirror gathers more light, and more light allows fainter and more distant objects to be studied. It seems natural to expect that the observatory with the biggest instrument will also produce the most valuable science. Whether that expectation holds depends, however, on what we mean by valuable and how we choose to measure it."
      },
      {
       "id": "p2",
@@ -7492,7 +7492,7 @@
      },
      {
       "id": "p3",
-      "text": "A second measure focuses on use. Rather than asking what an instrument could do, it counts what has been done with its data: how many studies rely on its observations and how long its records continue to be cited. Imagine a second fictional observatory, Brennan, whose mirror is a fraction of the size of Carrow Peak's. On a measure of use, Brennan might compare surprisingly well, because its observations appear in a wide range of studies, many of them written years after the data were collected."
+      "text": "A second measure focuses on use. Rather than asking what an instrument could do, it counts what has been done with its data: how many studies rely on its observations and how long its records continue to be cited. Consider a second observatory, Brennan, whose mirror is a fraction of the size of Carrow Peak's. On a measure of use, Brennan might compare surprisingly well, because its observations appear in a wide range of studies, many of them written years after the data were collected."
      },
      {
       "id": "p4",
@@ -7504,7 +7504,7 @@
      },
      {
       "id": "p6",
-      "text": "Consider a fictional joint program in which the two observatories study a star that brightens without warning. Brennan watches the star on every clear night and issues an alert when it changes; Carrow Peak then turns its large mirror toward the star to record a detailed spectrum. Judged by capability, the program's key result belongs to Carrow Peak, since only its instrument could capture that spectrum. Judged by use, the result depends as much on Brennan's patient monitoring and on rules that allowed Carrow Peak to interrupt its schedule. Neither observatory could have produced it alone."
+      "text": "Consider a joint program in which the two observatories study a star that brightens without warning. Brennan watches the star on every clear night and issues an alert when it changes; Carrow Peak then turns its large mirror toward the star to record a detailed spectrum. Judged by capability, the program's key result belongs to Carrow Peak, since only its instrument could capture that spectrum. Judged by use, the result depends as much on Brennan's patient monitoring and on rules that allowed Carrow Peak to interrupt its schedule. Neither observatory could have produced it alone."
      },
      {
       "id": "p7",
@@ -7512,7 +7512,7 @@
      },
      {
       "id": "p8",
-      "text": "What, then, makes an observatory valuable? The expectation that a large mirror settles the matter is correct only on a measure designed to record equipment. On measures that follow data through time, value appears to come from combining an instrument with a good site, open access to data, and sensible rules for dividing observing time. The imaginary case of Carrow Peak and Brennan suggests that equipment and institutions multiply each other's effects, but that this synergy becomes visible only when the chosen measure is capable of seeing it."
+      "text": "What, then, makes an observatory valuable? The expectation that a large mirror settles the matter is correct only on a measure designed to record equipment. On measures that follow data through time, value appears to come from combining an instrument with a good site, open access to data, and sensible rules for dividing observing time. The case of Carrow Peak and Brennan suggests that equipment and institutions multiply each other's effects, but that this synergy becomes visible only when the chosen measure is capable of seeing it."
      }
     ]
    },
@@ -7636,7 +7636,7 @@
       "p5",
       "p6"
      ],
-     "stem": "In the fictional joint program, what does the measure of use reveal that the measure of capability does not?",
+     "stem": "In the joint program, what does the measure of use reveal that the measure of capability does not?",
      "choices": [
       {
        "id": "L4-033-Q4-c4",
@@ -7664,7 +7664,7 @@
       }
      ],
      "correct_choice_id": "L4-033-Q4-c2",
-     "stem_ja": "架空の共同観測計画において、利用の尺度によって、性能の尺度では分からない何が明らかになるか。"
+     "stem_ja": "共同観測計画において、利用の尺度によって、性能の尺度では分からない何が明らかになるか。"
     },
     {
      "id": "L4-033-Q5",
@@ -7707,7 +7707,7 @@
    "domain_ja": "観測科学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 734
+   "word_count": 730
   },
   {
    "id": "L4-034",
@@ -7717,7 +7717,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "On the second Sunday of autumn, residents of an imagined hill town, which we will call Orvelle, carry a small wooden boat through streets that lie nowhere near the sea. Visitors usually ask the same thing: why a boat? Residents answer readily, but not in the same way. Some say the boat recalls fishermen who settled the town after a flood drove them inland. Others say it represents a grain barge that saved the town during a famine. The question here is whether either account can be shown to be the true origin."
+      "text": "On the second Sunday of autumn, residents of a hill town, which we will call Orvelle, carry a small wooden boat through streets that lie nowhere near the sea. Visitors usually ask the same thing: why a boat? Residents answer readily, but not in the same way. Some say the boat recalls fishermen who settled the town after a flood drove them inland. Others say it represents a grain barge that saved the town during a famine. The question here is whether either account can be shown to be the true origin."
      },
      {
       "id": "p2",
@@ -7938,7 +7938,7 @@
    "domain_ja": "民俗学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 714
+   "word_count": 713
   },
   {
    "id": "L4-035",
@@ -8182,7 +8182,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "For more than forty years, riders in Halbrook, a fictional city of about four hundred thousand people, paid for every bus and tram journey, first with coins and later with plastic cards. Then the city council voted to abolish fares across the whole network. Ticket machines were removed from vehicles, and the turnstiles at the main tram stations were left permanently open. The council gave two reasons for the change: it would help residents on low incomes reach work and services, and it would persuade drivers to leave their cars at home."
+      "text": "For more than forty years, riders in Halbrook, a city of about four hundred thousand people, paid for every bus and tram journey, first with coins and later with plastic cards. Then the city council voted to abolish fares across the whole network. Ticket machines were removed from vehicles, and the turnstiles at the main tram stations were left permanently open. The council gave two reasons for the change: it would help residents on low incomes reach work and services, and it would persuade drivers to leave their cars at home."
      },
      {
       "id": "p2",
@@ -8404,7 +8404,7 @@
    "domain_ja": "公共政策",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 719
+   "word_count": 718
   },
   {
    "id": "L4-037",
@@ -8649,7 +8649,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "The office described here is invented, but the question it raises can be examined with evidence. Imagine a city service office that begins posting a monthly ranking of its departments on a hallway screen, scoring each one on the share of its cases closed within a target time. Within three months, almost every department's score has improved. Over the same period, however, residents whose requests involve more than one department begin complaining that they are passed from desk to desk. Why would a measure that seems to make each department faster leave the office as a whole less cooperative?"
+      "text": "A city service office begins posting a monthly ranking of its departments on a hallway screen, scoring each one on the share of its cases closed within a target time. Within three months, almost every department's score has improved. Over the same period, however, residents whose requests involve more than one department begin complaining that they are passed from desk to desk. Why would a measure that seems to make each department faster leave the office as a whole less cooperative?"
      },
      {
       "id": "p2",
@@ -8669,7 +8669,7 @@
      },
      {
       "id": "p6",
-      "text": "Suppose the office then adds a joint indicator: shared cases are scored by how quickly they are completed overall, and every department involved receives the same result. In this imagined account, shared cases speed up within a few weeks. A staff survey, however, shows that informal requests for help remain below their earlier level for several months. The incentive account explains the first finding easily, since the new score rewards finishing shared cases. The relationship account explains the second, since a shared number does not by itself undo the habits of rivalry the ranking encouraged."
+      "text": "Suppose the office then adds a joint indicator: shared cases are scored by how quickly they are completed overall, and every department involved receives the same result. In this account, shared cases speed up within a few weeks. A staff survey, however, shows that informal requests for help remain below their earlier level for several months. The incentive account explains the first finding easily, since the new score rewards finishing shared cases. The relationship account explains the second, since a shared number does not by itself undo the habits of rivalry the ranking encouraged."
      },
      {
       "id": "p7",
@@ -8677,7 +8677,7 @@
      },
      {
       "id": "p8",
-      "text": "What the case supports, then, is limited. Staff behavior shifted after the ranking appeared, both on shared cases and, according to the survey, in informal help, so it is reasonable to say that the act of measuring changed what people did. Which mechanism did most of the work cannot be determined from the observations described, and both may have contributed. Nor can an invented office show how rankings will affect other organizations. For this office, at least, the scores alone would have given a misleading picture of what the ranking achieved."
+      "text": "What the case supports, then, is limited. Staff behavior shifted after the ranking appeared, both on shared cases and, according to the survey, in informal help, so it is reasonable to say that the act of measuring changed what people did. Which mechanism did most of the work cannot be determined from the observations described, and both may have contributed. Nor can a single office show how rankings will affect other organizations. For this office, at least, the scores alone would have given a misleading picture of what the ranking achieved."
      }
     ]
    },
@@ -8871,7 +8871,7 @@
    "domain_ja": "社会心理",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 732
+   "word_count": 713
   },
   {
    "id": "L4-039",
@@ -9116,7 +9116,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Is a rule that gives every farmer the same amount of water a fair rule? The question can be tested against a case, and the case examined here is imaginary: an irrigation association in a hill village we will call Tessaro, whose members all draw water from a single canal. The claim worth examining is the one the association itself repeated for decades: that because each household received an identical share, no household could reasonably complain of being treated unfairly."
+      "text": "Is a rule that gives every farmer the same amount of water a fair rule? The question can be tested against a case, and the case examined here is an irrigation association in a hill village we will call Tessaro, whose members all draw water from a single canal. The claim worth examining is the one the association itself repeated for decades: that because each household received an identical share, no household could reasonably complain of being treated unfairly."
      },
      {
       "id": "p2",
@@ -9338,7 +9338,7 @@
    "domain_ja": "農村社会",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 679
+   "word_count": 678
   },
   {
    "id": "L4-041",
@@ -9348,7 +9348,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Two charts lie side by side, and every number in them is the same. Both show the monthly average wait at the public clinics of Larkford, a city invented for this example, over three years, during which the average rose from 21 to 25 minutes. On the first chart the vertical axis runs from 0 to 60 minutes, and the line looks almost flat. On the second the axis runs from 20 to 26, and the same line climbs steeply. Neither chart contains a false figure, yet readers describe them in opposite ways."
+      "text": "Two charts lie side by side, and every number in them is the same. Both show the monthly average wait at the public clinics of Larkford over three years, during which the average rose from 21 to 25 minutes. On the first chart the vertical axis runs from 0 to 60 minutes, and the line looks almost flat. On the second the axis runs from 20 to 26, and the same line climbs steeply. Neither chart contains a false figure, yet readers describe them in opposite ways."
      },
      {
       "id": "p2",
@@ -9570,7 +9570,7 @@
    "domain_ja": "情報デザイン",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 708
+   "word_count": 702
   },
   {
    "id": "L4-042",
@@ -9580,7 +9580,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "In the spring of an unusually wet year, the town of Fennick, a fictional settlement on the upper reaches of the equally fictional Calder River, stayed dry for the first time in a generation. Thirty kilometers downstream, the village of Ashby flooded twice within a month, although the rain that fell there was no heavier than in earlier wet years. Residents of Ashby could point to the high-water marks painted on their church wall: the new ones stood above the old. One community had been spared, while another, receiving similar rainfall, had suffered more than before."
+      "text": "In the spring of an unusually wet year, the town of Fennick, a settlement on the upper reaches of a river, stayed dry for the first time in a generation. Thirty kilometers downstream, the village of Ashby flooded twice within a month, although the rain that fell there was no heavier than in earlier wet years. Residents of Ashby could point to the high-water marks painted on their church wall: the new ones stood above the old. One community had been spared, while another, receiving similar rainfall, had suffered more than before."
      },
      {
       "id": "p2",
@@ -9801,7 +9801,7 @@
    "domain_ja": "気候適応",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 701
+   "word_count": 697
   },
   {
    "id": "L4-043",
@@ -9831,7 +9831,7 @@
      },
      {
       "id": "p6",
-      "text": "A fictional case on a larger scale tests whether this pattern holds. Imagine a small town, here called Merrow, cut off by a flood for several days. Relief workers arrive with limited water, blankets, and building materials. Giving each household an equal package is quick and visibly impartial, which matters in the first hours, before anyone knows who needs what, and when people fear favoritism. Yet households differ in size, some include infants or people who are ill, and some residents spend long hours repairing shared roads. Equal packages would overlook all of these differences, as equal slices did on the second evening."
+      "text": "A case on a larger scale tests whether this pattern holds. Take a small town, here called Merrow, cut off by a flood for several days. Relief workers arrive with limited water, blankets, and building materials. Giving each household an equal package is quick and visibly impartial, which matters in the first hours, before anyone knows who needs what, and when people fear favoritism. Yet households differ in size, some include infants or people who are ill, and some residents spend long hours repairing shared roads. Equal packages would overlook all of these differences, as equal slices did on the second evening."
      },
      {
       "id": "p7",
@@ -10034,7 +10034,7 @@
    "domain_ja": "哲学",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 737
+   "word_count": 736
   },
   {
    "id": "L4-044",
@@ -10753,7 +10753,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Language classrooms have changed their attitude toward errors more than once. Drill-based methods that were popular in the mid-twentieth century often aimed to prevent mistakes altogether, on the reasoning that every error practiced was a bad habit in the making. Later approaches placed more weight on communication and treated errors as a normal part of learning. The fictional course described here, an introductory evening class in Portuguese at a community center, was designed in the earlier spirit, although its organizers did not think of it in those terms."
+      "text": "Language classrooms have changed their attitude toward errors more than once. Drill-based methods that were popular in the mid-twentieth century often aimed to prevent mistakes altogether, on the reasoning that every error practiced was a bad habit in the making. Later approaches placed more weight on communication and treated errors as a normal part of learning. The course described here, an introductory evening class in Portuguese at a community center, was designed in the earlier spirit, although its organizers did not think of it in those terms."
      },
      {
       "id": "p2",
@@ -10765,7 +10765,7 @@
      },
      {
       "id": "p4",
-      "text": "A second scene, from a different fictional group, offers a contrast. In a conversation club that met in the same building, learners of varying levels chatted in pairs about their weekend plans, borrowing words from their first language when they got stuck. Nobody corrected them during these conversations. Mistakes were frequent and some went unnoticed, but the room was full of attempts, and learners often tried out phrases they had heard only once."
+      "text": "A second scene, from a different group, offers a contrast. In a conversation club that met in the same building, learners of varying levels chatted in pairs about their weekend plans, borrowing words from their first language when they got stuck. Nobody corrected them during these conversations. Mistakes were frequent and some went unnoticed, but the room was full of attempts, and learners often tried out phrases they had heard only once."
      },
      {
       "id": "p5",
@@ -10781,7 +10781,7 @@
      },
      {
       "id": "p8",
-      "text": "The observations from this fictional course are modest: learners spoke more after the changes, and certain errors became less frequent. The interpretation that mistakes themselves have learning value goes further. It fits what happened, since learners who risked more errors also improved, but the course did not show that making errors caused the improvement, as opposed to the extra practice that came with them. What the case does support is narrower. Avoiding mistakes and learning from them are different goals, and a course can pursue the first at the expense of the second."
+      "text": "The observations from this course are modest: learners spoke more after the changes, and certain errors became less frequent. The interpretation that mistakes themselves have learning value goes further. It fits what happened, since learners who risked more errors also improved, but the course did not show that making errors caused the improvement, as opposed to the extra practice that came with them. What the case does support is narrower. Avoiding mistakes and learning from them are different goals, and a course can pursue the first at the expense of the second."
      }
     ]
    },
@@ -10975,7 +10975,7 @@
    "domain_ja": "言語教育",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 672
+   "word_count": 669
   },
   {
    "id": "L4-048",
@@ -11222,7 +11222,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "For much of the twentieth century, keeping people unidentifiable in published records was treated as a matter of deletion. Names, street addresses, and identification numbers were removed, and what remained was considered safe to share. Records were mostly printed in tables, other collections of personal information were hard to obtain, and under those conditions deletion offered meaningful protection. Both conditions have since changed: data are released in files that computers can search, and many other datasets are freely available online. Consider the Halden Health Institute, an organization invented for this discussion, which publishes a dataset it calls anonymous. Is that accurate?"
+      "text": "For much of the twentieth century, keeping people unidentifiable in published records was treated as a matter of deletion. Names, street addresses, and identification numbers were removed, and what remained was considered safe to share. Records were mostly printed in tables, other collections of personal information were hard to obtain, and under those conditions deletion offered meaningful protection. Both conditions have since changed: data are released in files that computers can search, and many other datasets are freely available online. Consider the Halden Health Institute, which publishes a dataset it calls anonymous. Is that accurate?"
      },
      {
       "id": "p2",
@@ -11443,7 +11443,7 @@
    "domain_ja": "データ倫理",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 724
+   "word_count": 718
   },
   {
    "id": "L4-050",
@@ -11453,7 +11453,7 @@
     "paragraphs": [
      {
       "id": "p1",
-      "text": "Whether a strip of habitat built to help animals move between forests can end up drawing them into danger is a question that ordinary field records can answer, at least in part. To see how, consider an invented case. Two forest blocks, here called the North Wood and the South Wood, are separated by farmland and a two-lane road. A planted corridor of hedges and young trees links them, designed so that small mammals and deer can travel from one block to the other under cover."
+      "text": "Whether a strip of habitat built to help animals move between forests can end up drawing them into danger is a question that ordinary field records can answer, at least in part. To see how, consider a case. Two forest blocks, here called the North Wood and the South Wood, are separated by farmland and a two-lane road. A planted corridor of hedges and young trees links them, designed so that small mammals and deer can travel from one block to the other under cover."
      },
      {
       "id": "p2",
@@ -11673,7 +11673,7 @@
    "domain_ja": "保全生態",
    "fictional_case": true,
    "status": "regenerated_from_guide",
-   "word_count": 672
+   "word_count": 671
   }
  ]
 }
