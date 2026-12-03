@@ -405,6 +405,8 @@ body.question-active .focus-question { width:100%; height:100dvh; min-height:0; 
 
 .trend-axis { margin:6px 0 4px; border:1px solid var(--line); background:var(--paper); }
 
-.vocab-list-page .vocab-card { grid-template-columns:minmax(0,1fr); margin-top:12px; }
-.vocab-list-page .vocab-card li { grid-template-columns:minmax(0,1fr); gap:4px; overflow-wrap:anywhere; }
+.vocab-compact { list-style:none; margin:12px 0; padding:0; border-top:1px solid var(--line); }
+.vocab-compact li { display:flex; gap:12px; padding:6px 2px; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.4; }
+.vocab-compact b { flex:0 0 40%; min-width:0; overflow-wrap:anywhere; }
+.vocab-compact span { flex:1; min-width:0; overflow-wrap:anywhere; }
 @media (min-width:768px) { .vocab-list-page > header { margin-bottom:24px; } }

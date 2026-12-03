@@ -14,17 +14,17 @@ test('未知語リスト: Long/Quick の未知語を重複なく表示し、横�
   await page.locator('.profile-button').click();
   await page.locator('[data-vocab-list]').click();
   await expect(page.getByRole('heading',{name:'未知語リスト'})).toBeVisible();
-  const items=page.locator('.vocab-card li');
+  const items=page.locator('.vocab-compact li');
   await expect(items).toHaveCount(3);
   await expect(items.first()).toContainText('allocate');
-  await expect(items.first()).toContainText('2回');
-  await expect(page.locator('.vocab-card')).toContainText('swift');
+  await expect(items.first()).toContainText('配分する');
+  await expect(page.locator('.vocab-compact')).toContainText('swift');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   // 履歴を消しても単語は残る
   await page.evaluate(key=>{const s=JSON.parse(localStorage.getItem(key));s.longHistory=[];s.quickHistory=[];localStorage.setItem(key,JSON.stringify(s));},KEY);
   await page.reload();
   await page.locator('.profile-button').click();await page.locator('[data-vocab-list]').click();
-  await expect(page.locator('.vocab-card li')).toHaveCount(3);
+  await expect(page.locator('.vocab-compact li')).toHaveCount(3);
   await page.locator('[data-profile]').click();
   await expect(page.locator('[data-vocab-list]')).toBeVisible();
   expect(errors).toEqual([]);

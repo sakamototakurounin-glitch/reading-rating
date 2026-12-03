@@ -398,8 +398,8 @@ function renderProfile() {
 }
 
 function renderVocabList() {
-  const list=loadVocabulary(); const fmtDay=(iso)=>{const d=new Date(iso);return Number.isNaN(d.getTime())?'—':`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;};
-  const body=list.length?`<section class="vocab-card"><p class="eyebrow">${list.length} WORDS</p><ul>${list.map((v)=>`<li><b>${escapeHtml(v.word)}</b><span><em>基本義：</em>${escapeHtml(v.generalMeaning)}<strong class="vocab-example">${escapeHtml(v.exampleSentence||'')}</strong><small>${v.count}回・最終 ${fmtDay(v.lastSeen)}</small></span></li>`).join('')}</ul></section>`:'<p class="empty-row">まだ記録した単語はありません。</p>';
+  const list=loadVocabulary();
+  const body=list.length?`<ul class="vocab-compact">${list.map((v)=>`<li><b>${escapeHtml(v.word)}</b><span>${escapeHtml(v.generalMeaning)}</span></li>`).join('')}</ul>`:'<p class="empty-row">まだ記録した単語はありません。</p>';
   app.innerHTML=`<section class="history-page compact-history vocab-list-page"><header><p class="eyebrow">VOCABULARY</p><h1>未知語リスト</h1><p>${list.length}語（Quick・Long共通、重複なし）</p></header>${list.length?'<button class="primary-button" data-copy-vocab-list>Vocabstar用にコピー</button>':''}${body}<button class="text-button" data-profile>← プロフィール</button></section>`;
   app.querySelector('[data-copy-vocab-list]')?.addEventListener('click',async(event)=>{const button=event.currentTarget;await navigator.clipboard.writeText(vocabularyTsv(list));button.textContent='コピーしました ✓';});
   app.querySelector('[data-profile]').onclick=renderProfile;

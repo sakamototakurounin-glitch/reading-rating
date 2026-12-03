@@ -17,7 +17,7 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 
 ## 作業記録
 ### 2026-12-03 Claude Code — 未知語リスト（Quick・Long 共通、重複なし）（`claude/vocab-list`）
-- 仕様変更：プロフィールに「未知語リスト」ボタンを追加。Quick・Long で記録した未知語を、単語の小文字で重複を除いて一覧表示（新しい順、基本義・例文・回数・最終日）。「Vocabstar用にコピー」で全件を3列タブ区切りでコピー。
+- 仕様変更：プロフィールに「未知語リスト」ボタンを追加。Quick・Long で記録した未知語を、単語の小文字で重複を除いて1行に「英単語　和訳」だけをコンパクトに一覧表示（新しい順）。「Vocabstar用にコピー」で全件を3列タブ区切りでコピー。
 - 保存：新キー localStorage `reading-rating-vocab-v1`（`lib/vocabulary-list.js`）。`saveState` のたびと起動時（IndexedDB 統合後）に全履歴の unknownWords を統合（sessionIds で冪等、最新セッションの意味を優先、未取得の意味で良い値を上書きしない）。既存ユーザーの過去の未知語も起動時に取り込まれる。履歴を削除しても単語は残る。「最初から」で削除。
 - テスト：tests/vocabulary-list.test.js、e2e/vocabulary-list.spec.js を追加。npm test 119件・E2E 52件成功、390px で横スクロールなし。
 - 未解決：検索・単語ごとの削除は未実装（要望があれば追加）。
