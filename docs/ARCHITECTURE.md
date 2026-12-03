@@ -10,6 +10,7 @@
 
 ## 保存方式（すべて端末内・サーバー保存なし）
 - localStorage `reading-rating-state-v1`：Long の `internalRating`、独立した `quickRating`、履歴の概要など。旧 `quickTimeLimit` は読めても使用しない。
+- localStorage `reading-rating-vocab-v1`：未知語リスト（Quick/Long共通・小文字化+trimで重複除去、`count`/`firstSeen`/`lastSeen`/`modes`/`sessionIds`）。`lib/vocabulary-list.js` の `mergeVocabulary` が `saveState` のたびと起動時（履歴統合後）に履歴から冪等に統合（sessionIdsで二重カウント防止）。履歴を削除しても残り、「最初から」で削除。
 - IndexedDB `reading-rating-history-v1`：詳細な履歴
 - 履歴復元時はlocalStorageとIndexedDBをIDで統合し、localStorageのみに残る旧履歴も保存する。新規Rating履歴が存在することを理由に旧履歴を置換しない。
 - 端末を変えるとデータは引き継がれない（現仕様）
