@@ -23,6 +23,7 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
   - 熟語の判定は AI（/api/classify-expressions）をやめ、ユーザーの結合だけで決める（結合していない連続語は単独の語）。API ファイルと resolveSelectedVocabulary・既存テストは残置。
   - 状態 `joinedGaps`（左の token index）を Long の session・pendingLong（配列、無い既存データは空）と Quick の quickVocab に追加。保存形式 record.unknownWords は不変。
 - テスト：npm test 124件・E2E 58件成功（e2e/vocab-select.spec.js 追加）。
+- 表示バージョンを ver 2.9 に（index.html・app.js・package.json）。
 - 未解決：スマホ実機での隙間のタップしやすさは未確認（"a" など短い語の両側が結合可能だと語自体の押せる幅が狭い）。
 
 ### 2026-12-04 Claude Code — Long Rating だけのリセット（`claude/long-rating-reset`）
