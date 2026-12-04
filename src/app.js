@@ -54,13 +54,14 @@ function renderHome() {
   if(store.pendingLong){app.insertAdjacentHTML('beforeend','<section class="review-card"><p>採点保留の要約があります。Ratingは未更新です。</p><button class="primary-button" data-resume-grade>採点を再開する</button></section>');app.querySelector('[data-resume-grade]').onclick=resumePendingLong;}
 }
 
-function renderRatingSetup() {
+function renderRatingSetup(reset=false) {
   const options=RATING.initialOptions,min=options[0],max=options[options.length-1],start=options[Math.floor(options.length/2)];
   const guide=(v)=>v<RATING.anchors.pre1-12.5?'英検2級前後':v<RATING.anchors.pre1+12.5?'英検準1級前後':v<RATING.anchors.eiken1+12.5?'英検1級前後':'英検1級以上';
-  app.innerHTML=`<section class="rating-setup"><div><p class="eyebrow">FIRST SETUP</p><h1>最初のRatingを選択</h1><p>現在の読解力に近い数値を選んでください。</p></div><div class="rating-slider"><output data-rating-value>${start}</output><p data-rating-guide>${guide(start)}</p><input type="range" min="${min}" max="${max}" step="1" value="${start}" data-initial-rating aria-label="最初のRating"><div class="rating-scale"><span>${min}</span><span>${max}</span></div><button type="button" class="primary-button dark" data-confirm-rating>このRatingで始める <span>→</span></button></div></section>`;
+  app.innerHTML=`<section class="rating-setup"><div><p class="eyebrow">${reset?'LONG RATING':'FIRST SETUP'}</p><h1>${reset?'Long Ratingを選び直す':'最初のRatingを選択'}</h1><p>${reset?'履歴とQuick Ratingは変わりません。':'現在の読解力に近い数値を選んでください。'}</p></div><div class="rating-slider"><output data-rating-value>${start}</output><p data-rating-guide>${guide(start)}</p><input type="range" min="${min}" max="${max}" step="1" value="${start}" data-initial-rating aria-label="最初のRating"><div class="rating-scale"><span>${min}</span><span>${max}</span></div><button type="button" class="primary-button dark" data-confirm-rating>${reset?'このRatingで再開':'このRatingで始める'} <span>→</span></button>${reset?'<button type="button" class="text-button" data-cancel-rating>キャンセル</button>':''}</div></section>`;
   const input=app.querySelector('[data-initial-rating]');
   input.oninput=()=>{app.querySelector('[data-rating-value]').textContent=input.value;app.querySelector('[data-rating-guide]').textContent=guide(Number(input.value));};
-  app.querySelector('[data-confirm-rating]').onclick=()=>{store.internalRating=Number(input.value);store.quickRating=store.internalRating;saveState(store);renderHome();};
+  if(reset)app.querySelector('[data-cancel-rating]').onclick=renderProfile;
+  app.querySelector('[data-confirm-rating]').onclick=()=>{const value=Number(input.value);store.internalRating=value;if(reset)store.longRatingResets=[...(store.longRatingResets||[]),{date:new Date().toISOString(),rating:value}];else store.quickRating=value;saveState(store);renderHome();};
 }
 
 async function requestContent(endpoint, payload, fallback, validate=(value)=>value) {
@@ -392,9 +393,9 @@ function renderLoading(title,detail) { app.innerHTML=`<section class="loading-vi
 function renderProfile() {
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
   const quick=store.quickHistory; const long=store.longHistory;
-  app.innerHTML=`<section class="profile-page"><div class="profile-ratings" aria-label="モード別Rating"><div class="profile-rating" data-rating-mode="quick"><p>Quick Rating</p><strong>${displayRating(store.quickRating)}</strong></div><div class="profile-rating" data-rating-mode="long"><p>Long Rating</p><strong>${displayRating(store.internalRating)}</strong>${long.length<RATING.calibrationSessions?`<small>初回調整 ${long.length}/${RATING.calibrationSessions}</small>`:''}</div></div><button class="primary-button trend-button" data-trend>レーティングの推移 <span>→</span></button><button class="primary-button trend-button" data-vocab-list>未知語リスト <span>→</span></button><div class="profile-links"><button class="primary-button" data-history="quick" data-mode="quick">Quick 履歴 <span>→</span></button><button class="primary-button" data-history="long" data-mode="long">Long 履歴 <span>→</span></button></div><details class="settings-panel"><summary>設定</summary><div class="settings-content"><div><strong>最初から始める</strong><p>履歴とRatingを削除し、初期Ratingの選択に戻ります。</p></div><button type="button" class="danger-button" data-reset>最初から</button><div class="reset-confirm" hidden><p>すべての学習データを削除します。元に戻せません。</p><button type="button" data-cancel-reset>キャンセル</button><button type="button" class="danger-button" data-confirm-reset>削除して最初から</button></div></div></details><button class="text-button profile-home" data-home>← ホーム</button></section>`;
+  app.innerHTML=`<section class="profile-page"><div class="profile-ratings" aria-label="モード別Rating"><div class="profile-rating" data-rating-mode="quick"><p>Quick Rating</p><strong>${displayRating(store.quickRating)}</strong></div><div class="profile-rating" data-rating-mode="long"><p>Long Rating</p><strong>${displayRating(store.internalRating)}</strong>${long.length<RATING.calibrationSessions?`<small>初回調整 ${long.length}/${RATING.calibrationSessions}</small>`:''}</div></div><button class="primary-button trend-button" data-trend>レーティングの推移 <span>→</span></button><button class="primary-button trend-button" data-vocab-list>未知語リスト <span>→</span></button><div class="profile-links"><button class="primary-button" data-history="quick" data-mode="quick">Quick 履歴 <span>→</span></button><button class="primary-button" data-history="long" data-mode="long">Long 履歴 <span>→</span></button></div><details class="settings-panel"><summary>設定</summary><div class="settings-content"><div><strong>Long Ratingをリセット</strong><p>履歴は残したまま、Long Ratingだけを選び直します。Quick Ratingは変わりません。</p></div><button type="button" class="danger-button" data-reset-long>Long Ratingをリセット</button><div><strong>最初から始める</strong><p>履歴とRatingを削除し、初期Ratingの選択に戻ります。</p></div><button type="button" class="danger-button" data-reset>最初から</button><div class="reset-confirm" hidden><p>すべての学習データを削除します。元に戻せません。</p><button type="button" data-cancel-reset>キャンセル</button><button type="button" class="danger-button" data-confirm-reset>削除して最初から</button></div></div></details><button class="text-button profile-home" data-home>← ホーム</button></section>`;
   app.querySelectorAll('[data-history]').forEach((button)=>button.onclick=()=>renderHistory(button.dataset.history)); app.querySelector('[data-trend]').onclick=renderTrend; app.querySelector('[data-vocab-list]').onclick=renderVocabList; app.querySelector('[data-home]').onclick=renderHome;
-  const confirm=app.querySelector('.reset-confirm'); app.querySelector('[data-reset]').onclick=()=>{confirm.hidden=false;}; app.querySelector('[data-cancel-reset]').onclick=()=>{confirm.hidden=true;}; app.querySelector('[data-confirm-reset]').onclick=()=>{resetState(); void clearSessions(); localStorage.removeItem('reading-rating-input-mode');store={...defaultState,longHistory:[],quickHistory:[]};renderRatingSetup();};
+  app.querySelector('[data-reset-long]').onclick=()=>renderRatingSetup(true);const confirm=app.querySelector('.reset-confirm'); app.querySelector('[data-reset]').onclick=()=>{confirm.hidden=false;}; app.querySelector('[data-cancel-reset]').onclick=()=>{confirm.hidden=true;}; app.querySelector('[data-confirm-reset]').onclick=()=>{resetState(); void clearSessions(); localStorage.removeItem('reading-rating-input-mode');store={...defaultState,longHistory:[],quickHistory:[],longRatingResets:[]};renderRatingSetup();};
 }
 
 function renderVocabList() {
@@ -416,7 +417,7 @@ function renderTrend(axis) {
   if(axis!=='date'&&axis!=='count')axis=trendAxis();
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
   try{localStorage.setItem(TREND_AXIS_KEY,axis);}catch{}
-  const trend=buildTrend(store.quickHistory,store.longHistory);
+  const trend=buildTrend(store.quickHistory,store.longHistory,store.longRatingResets);
   const W=340,H=230,L=34,R=14,T=14,B=30,x0=L,x1=W-R,y0=H-B,y1=T;
   const fmt=(t)=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`;};
   let chart='';
@@ -427,9 +428,9 @@ function renderTrend(axis) {
     const sx=(p)=>{const v=byCount?p.n:p.t;return span?x0+(v-lo)/span*(x1-x0):(x0+x1)/2;},sy=(v)=>y0-(v-trend.yMin)/(trend.yMax-trend.yMin)*(y0-y1);
     const grid=[trend.yMin,(trend.yMin+trend.yMax)/2,trend.yMax].map((v)=>`<line x1="${x0}" x2="${x1}" y1="${sy(v)}" y2="${sy(v)}" class="trend-grid"/><text x="${x0-6}" y="${sy(v)+4}" text-anchor="end" class="trend-label">${Math.round(v)}</text>`).join('');
     const xLabels=byCount?['開始',`${trend.nMax}回`]:[fmt(trend.tMin),fmt(trend.tMax)];
-    const line=(mode)=>{const pts=trend.series[mode];if(!pts.length)return '';const path=pts.map((p)=>`${sx(p).toFixed(1)},${sy(p.rating).toFixed(1)}`).join(' ');
+    const line=(mode)=>{const pts=trend.series[mode];if(!pts.length)return '';const segs=[];pts.forEach((p)=>{if(p.brk||!segs.length)segs.push([]);segs[segs.length-1].push(`${sx(p).toFixed(1)},${sy(p.rating).toFixed(1)}`);});
       const dots=pts.map((p)=>mode==='quick'?`<circle cx="${sx(p).toFixed(1)}" cy="${sy(p.rating).toFixed(1)}" r="4.5" class="trend-dot"/>`:`<rect x="${(sx(p)-4).toFixed(1)}" y="${(sy(p.rating)-4).toFixed(1)}" width="8" height="8" class="trend-dot"/>`).join('');
-      return `<g class="trend-${mode}">${pts.length>1?`<polyline points="${path}" class="trend-line"/>`:''}${dots}</g>`;};
+      return `<g class="trend-${mode}">${segs.filter((seg)=>seg.length>1).map((seg)=>`<polyline points="${seg.join(' ')}" class="trend-line"/>`).join('')}${dots}</g>`;};
     const last=(mode)=>{const pts=trend.series[mode];return pts.length?pts[pts.length-1].rating:'—';};
     const count=(mode)=>Math.max(0,trend.series[mode].length-1);
     chart=`<div class="review-toggle trend-axis" role="group" aria-label="横軸"><button type="button" data-trend-axis="date" class="${byCount?'':'active'}" aria-pressed="${!byCount}">日付</button><button type="button" data-trend-axis="count" class="${byCount?'active':''}" aria-pressed="${byCount}">回数</button></div>
