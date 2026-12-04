@@ -78,3 +78,21 @@ test('a localStorage quota failure leaves old state intact and never commits mig
   globalThis.localStorage={setItem(){attempts++;throw new Error('quota');}};
   try{await assert.rejects(persistLongRatingMigration(previous,next),/保存容量/);assert.equal(attempts,1);assert.equal(previous.internalRating,42.5);}finally{if(oldStorage===undefined)delete globalThis.localStorage;else globalThis.localStorage=oldStorage;}
 });
+
+test('Long Rating resets: none keeps replay identical, later records start from the reset value',()=>{
+  const a=record('a','2026-01-01T00:00:00Z',40,9,30),b=record('b','2026-01-03T00:00:00Z',42.5,9,30);
+  const base=recalculateLongHistory({internalRating:45,longHistory:[b,a]});
+  assert.deepEqual(recalculateLongHistory({internalRating:45,longHistory:[b,a],longRatingResets:[]}).longHistory,base.longHistory);
+  const next=recalculateLongHistory({internalRating:70,longHistory:[b,a],longRatingResets:[{date:'2026-01-02T00:00:00Z',rating:70}]});
+  assert.equal(next.longHistory[1].internalRatingBefore,40);
+  assert.equal(next.longHistory[0].internalRatingBefore,70);
+  assert.equal(next.longHistory[0].internalRatingAfter,updateRating(70,1,expectedAccuracy(70,9)).newRating);
+  assert.equal(next.internalRating,next.longHistory[0].internalRatingAfter);
+  assert.equal(next.longRatingResets.length,1);
+});
+
+test('Long Rating reset after every record decides the final Rating',()=>{
+  const a=record('a','2026-01-01T00:00:00Z',40,9,30);
+  const next=recalculateLongHistory({internalRating:41.5,longHistory:[a],longRatingResets:[{date:'2026-02-01T00:00:00Z',rating:55}]});
+  assert.equal(next.internalRating,55);assert.equal(next.longHistory[0].internalRatingBefore,40);
+});

@@ -37,3 +37,12 @@ test('points carry the per-mode session count for the count axis', () => {
   assert.deepEqual(t.series.long.map((p) => p.n), [0, 1]);
   assert.equal(t.nMax, 3);
 });
+
+import { modeSeries as modeSeriesForReset } from '../lib/rating-trend.js';
+test('Long series breaks the line only across a Long Rating reset',()=>{
+  const r=(d,b,a)=>({date:d,displayRatingBefore:b,displayRatingAfter:a});
+  const s=modeSeriesForReset([r('2026-01-01',40,42),r('2026-01-02T12:00:00Z',70,71),r('2026-01-03',71,72)],[{date:'2026-01-02T00:00:00Z',rating:70}]);
+  assert.deepEqual(s.map(p=>!!p.brk),[false,false,true,false]);
+  // A gap from a deleted record (no reset) keeps the line connected.
+  assert.ok(!modeSeriesForReset([r('2026-01-01',40,42),r('2026-01-02',50,51)]).some(p=>p.brk));
+});

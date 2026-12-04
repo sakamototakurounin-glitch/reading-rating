@@ -16,6 +16,12 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 - E2E はLong採点（20+10=30、要約11→10、和訳の並び）とQuick Rating・読書時間・旧履歴互換性・リセットを検証する。`scripts/check-bank-browser.mjs` は旧来のAPI再試行などの追加確認用（Edge 前提）。
 
 ## 作業記録
+### 2026-12-04 Claude Code — Long Rating だけのリセット（`claude/long-rating-reset`）
+- 仕様変更：プロフィール →「設定」に「Long Ratingをリセット」を追加。初回設定と同じスライダーで新しい Long Rating を選び直す（キャンセル可）。履歴（Long・Quick）・Quick Rating・未知語リストは変更しない。
+- 保存：`reading-rating-state-v1` に `longRatingResets`（`[{date, rating}]`）を追加（無い既存データは `[]` として扱う。「最初から」で消去）。`recalculateLongHistory` は旧バージョン履歴の再計算時、リセット日時以降の記録をリセット値から計算し、リセットが巻き戻らない（リセット無しは従来と同一）。
+- Rating推移：Long の線はリセットをまたぐ区間だけ切る（リセット後の最初の点は単独表示）。
+- テスト：npm test 123件・E2E 54件成功（e2e/long-rating-reset.spec.js を追加、スマホ/PC）。
+
 ### 2026-12-03 Claude Code — 未知語リスト（Quick・Long 共通、重複なし）（`claude/vocab-list`）
 - 仕様変更：プロフィールに「未知語リスト」ボタンを追加。Quick・Long で記録した未知語を、単語の小文字で重複を除いて1行に「英単語　和訳」だけをコンパクトに一覧表示（新しい順）。「Vocabstar用にコピー」で全件を3列タブ区切りでコピー。
 - 保存：新キー localStorage `reading-rating-vocab-v1`（`lib/vocabulary-list.js`）。`saveState` のたびと起動時（IndexedDB 統合後）に全履歴の unknownWords を統合（sessionIds で冪等、最新セッションの意味を優先、未取得の意味で良い値を上書きしない）。既存ユーザーの過去の未知語も起動時に取り込まれる。履歴を削除しても単語は残る。「最初から」で削除。

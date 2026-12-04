@@ -25,6 +25,7 @@
 - Longの変動上限は±1.5（計算式・期待率・係数7.5は不変）。起動時に両ストレージの履歴を統合後、`lib/rating-history.js` が最古の内部開始Ratingから期待率も含めて時系列再計算する。得点は旧25点／現30点の尺度のまま使う。Quickは対象外。
 - 移行バージョン `long-cap-1.5-v1` を各履歴に記録し、通常の新規Longにも同じバージョンを付ける。変更前のRating情報は `ratingMigrationOriginal` に保持。全履歴が移行済みなら再計算せず、削除済み履歴を作り直さない。
 - 移行中は開始操作を止める。厳密読み込み→純粋な再計算→localStorage保存→単一IndexedDBトランザクションで更新。容量不足・DB失敗では完了扱いにせず再試行画面を表示し、DB失敗時はlocalStorageをロールバックする。元の点数・回答等は変更しない。
+- Long Ratingだけの手動リセット（プロフィール設定、`renderRatingSetup(true)`）：`internalRating` を選択値にし、`longRatingResets`（`[{date, rating}]`、`normalizeState` で既定 `[]`、「最初から」で消去）に追記。`quickRating`・履歴は不変。`recalculateLongHistory` は時系列再生中、各リセットの日時以降の記録をリセット値から計算し、全記録より後のリセットなら最終 `internalRating` もリセット値にする（リセット無しは従来と同一）。Rating推移（Long）は `longRatingResets` の日時をまたぐ区間だけ線を切る（履歴削除による段差ではつなぐ）。
 - Quick は全9問の正解数で独立したRatingを更新（9→+2、8→+1、7→0、6→−1、5→−2、0〜4→−3、下限0）。初回選択値はLongと同じ。旧端末は未設定時だけ現在のLong Ratingを引き継ぎ、旧履歴の再採点はしない。
 - Quick の各本文読書時間は `ceil(wordCount * 60 / (max(10, quickRating) * 3))` 秒。3本文とも開始時点のRatingを使用し、セット終了時に1回更新する。選択問題は従来どおり1問60秒、Longは120秒。
 - Long/Quick の実測WPMは計算・表示・新規保存しない。旧履歴の速度フィールドは削除せず、画面だけ非表示にする。読書時間は保持し、Long の60語/分基準の読書制限・採点は変更しない。

@@ -33,7 +33,7 @@ test('profile gives Long and Quick the same rating-card style in a two-column ro
   assert.match(styles,/\.profile-ratings \{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 test('top screen removes numbering and extra mode copy while using the same start-button design',()=>{
-  const home=app.slice(app.indexOf('function renderHome()'),app.indexOf('function renderRatingSetup()'));
+  const home=app.slice(app.indexOf('function renderHome()'),app.indexOf('function renderRatingSetup('));
   assert.doesNotMatch(home,/mode-number|mode-kicker|3 Passages|Summary/); assert.equal((home.match(/primary-button dark/g)||[]).length,2);
 });
 test('free response supports keyboard and handwriting modes',()=>{
