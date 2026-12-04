@@ -16,7 +16,7 @@ import { isJapaneseMeaning, normalizeUnknownWord, normalizeUnknownWords, history
 import { putSession, deleteSession, clearSessions, hydrateHistory, persistLongRatingMigration } from '../lib/history-db.js';
 import { LONG_RATING_VERSION, recalculateLongHistory } from '../lib/rating-history.js';
 import { needsConciseMeaning, repairConciseMeanings } from '../lib/vocabulary-meaning.js';
-import { passageWordTokens, vocabularyFromSelection, resolveSelectedVocabulary } from '../lib/expression-selection.js';
+import { passageWordTokens, vocabularyFromJoins } from '../lib/expression-selection.js';
 
 const app = document.querySelector('#app');
 let store = loadState();
@@ -46,9 +46,9 @@ function renderHome() {
   session=null;
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
   document.body.classList.remove('question-active');
-  document.title = 'Reading Rating ver 2.1';
+  document.title = 'Reading Rating ver 2.9';
   if (store.internalRating === null || store.internalRating === undefined) { renderRatingSetup(); return; }
-  app.innerHTML = `<section class="compact-home"><div class="home-heading"><p class="eyebrow">VER 2.1</p><h1>Choose a mode</h1></div><div class="compact-mode-grid" aria-label="トレーニングモード"><article class="compact-mode quick-mode"><div><p class="mode-tag">速読</p><h2>Quick</h2><p class="mode-spec">短い英文 3本・9問 ／ テンポと正確さ</p></div><button class="primary-button dark" data-start="quick">始める <span>→</span></button></article><article class="compact-mode long-mode"><div><p class="mode-tag">精読</p><h2>Long</h2><p class="mode-spec">長文 1本・5問＋日本語要約 ／ 深い理解</p></div><button class="primary-button dark" data-start="long">始める <span>→</span></button></article></div></section>`;
+  app.innerHTML = `<section class="compact-home"><div class="home-heading"><p class="eyebrow">VER 2.9</p><h1>Choose a mode</h1></div><div class="compact-mode-grid" aria-label="トレーニングモード"><article class="compact-mode quick-mode"><div><p class="mode-tag">速読</p><h2>Quick</h2><p class="mode-spec">短い英文 3本・9問 ／ テンポと正確さ</p></div><button class="primary-button dark" data-start="quick">始める <span>→</span></button></article><article class="compact-mode long-mode"><div><p class="mode-tag">精読</p><h2>Long</h2><p class="mode-spec">長文 1本・5問＋日本語要約 ／ 深い理解</p></div><button class="primary-button dark" data-start="long">始める <span>→</span></button></article></div></section>`;
   app.querySelector('[data-start="quick"]').onclick = startQuick;
   app.querySelector('[data-start="long"]').onclick = startLong;
   if(store.pendingLong){app.insertAdjacentHTML('beforeend','<section class="review-card"><p>採点保留の要約があります。Ratingは未更新です。</p><button class="primary-button" data-resume-grade>採点を再開する</button></section>');app.querySelector('[data-resume-grade]').onclick=resumePendingLong;}
@@ -82,7 +82,7 @@ async function startQuick() {
   store.passageHistory=addPassagesToHistory(store.passageHistory,passages,'quick'); saveState(store);
   const ratingBefore=store.quickRating;
   const readingLimits=passages.map(p=>quickReadingLimitSeconds(p.wordCount||p.passage.trim().split(/\s+/).length,ratingBefore));
-  const quickVocab=passages.map(p=>({content:{passage:p.passage},selectedTokenIndices:new Set(),unknownWords:new Map(),expressionsResolved:false}));
+  const quickVocab=passages.map(p=>({content:{passage:p.passage},selectedTokenIndices:new Set(),joinedGaps:new Set(),unknownWords:new Map(),expressionsResolved:false}));
   session = { mode:'quick', ...context, passages, passageIndex:0, answers:[], readingTimes:[], readingLimits, ratingBefore, quickVocab, phase:'ready' };
   renderReadingReady();
   } catch {
@@ -108,7 +108,7 @@ function renderQuickReading() {
   const timer = app.querySelector('#timer');
   const tick = setInterval(() => { const left = Math.max(0, session.limit - (nowSeconds() - session.startedAt)); timer.textContent = fmtTime(left); if (left <= 0) finishQuickReading(); }, 250);
   const vocab=session.quickVocab[session.passageIndex];
-  app.querySelectorAll('.word-token').forEach((button)=>button.onclick=()=>toggleUnknown(button,vocab));
+  mountVocabularyTaps(vocab);
   session.timer = tick; app.querySelector('[data-finish]').onclick = finishQuickReading; app.querySelector('[data-home]').onclick = () => { clearInterval(tick); renderHome(); };
 }
 
@@ -199,7 +199,7 @@ async function startLong() {
     if(session?.sessionId!==context.sessionId)return;
     store.bankProgress={...store.bankProgress,long:{...store.bankProgress?.long,[difficulty]:selection.progress}};
     store.passageHistory=addPassagesToHistory(store.passageHistory,[content],difficulty); saveState(store);
-    session={...session,content,unknownWords:new Map(),selectedTokenIndices:new Set(),phase:'ready',readingLimit:longReadingLimitSeconds(content.passage)}; renderReadingReady();
+    session={...session,content,unknownWords:new Map(),selectedTokenIndices:new Set(),joinedGaps:new Set(),phase:'ready',readingLimit:longReadingLimitSeconds(content.passage)}; renderReadingReady();
   } catch {
     if(session?.sessionId===context.sessionId)renderLongGenerationError();
   }
@@ -217,27 +217,64 @@ function renderLongReading() {
   const paragraphs = content.passage.split(/\n\s*\n/).map((p,i) => `<p data-paragraph="${i}">${tokenizeParagraph(p,()=>tokenIndex++)}</p>`).join('');
   app.innerHTML = `<section class="long-reader-shell"><header class="long-reader-bar"><div><button class="text-button" data-home>← 終了</button><span class="passage-level">Level ${session.difficulty}</span></div><div class="timer-pill"><span>残り時間</span><b id="timer">${fmtTime(session.readingLimit)}</b></div></header><article class="long-passage-scroll"><header class="article-header compact-article-header"><p class="eyebrow">${escapeHtml(content.topic)}</p><h1>${escapeHtml(content.title)}</h1><p class="tap-guide"><span></span> 未知語をタップ</p><p class="reading-warning" hidden>残り1分です。まもなく問題へ移ります。</p></header><div class="long-copy">${paragraphs}</div></article><footer class="long-reader-action"><button class="primary-button dark" data-finish>読了・問題へ <span>→</span></button></footer></section>`;
   const updateTimer=()=>{const left=Math.max(0,session.readingLimit-(nowSeconds()-session.startedAt));app.querySelector('#timer').textContent=fmtTime(left);app.querySelector('.reading-warning').hidden=left>60;if(left<=0)finishLongReading(true);}; updateTimer(); session.timer=setInterval(updateTimer,250);
-  app.querySelectorAll('.word-token').forEach((button)=>button.onclick=()=>toggleUnknown(button)); app.querySelector('[data-finish]').onclick=finishLongReading; app.querySelector('[data-home]').onclick=()=>{clearInterval(session.timer);renderHome();};
+  mountVocabularyTaps(session); app.querySelector('[data-finish]').onclick=finishLongReading; app.querySelector('[data-home]').onclick=()=>{clearInterval(session.timer);renderHome();};
 }
 
 function quickPassageHtml(passage) { let tokenIndex=0; return passage.split(/\n\s*\n/).map((p)=>`<p>${tokenizeParagraph(p,()=>tokenIndex++)}</p>`).join('\n'); }
 function tokenizeParagraph(text,nextIndex) {
-  let cursor=0;const pieces=[];
+  let cursor=0,previous=null;const pieces=[];
   for(const token of passageWordTokens(text)){
-    pieces.push(escapeHtml(text.slice(cursor,token.start)),`<button type="button" class="word-token" data-word="${escapeHtml(token.word)}" data-token-index="${nextIndex()}" aria-pressed="false">${escapeHtml(token.text)}</button>`);cursor=token.end;
+    const index=nextIndex(),between=text.slice(cursor,token.start);
+    // 空白だけで隣り合う語の隙間は、熟語としてくっつけるためのタップ対象にする。
+    pieces.push(previous!==null&&/^\s+$/.test(between)?`<span class="word-gap" data-gap="${previous}">${escapeHtml(between)}</span>`:escapeHtml(between),`<button type="button" class="word-token" data-word="${escapeHtml(token.word)}" data-token-index="${index}" aria-pressed="false">${escapeHtml(token.text)}</button>`);cursor=token.end;previous=index;
   }
   pieces.push(escapeHtml(text.slice(cursor)));return pieces.join('');
 }
-function toggleUnknown(button,target=session) {
-  const index=Number(button.dataset.tokenIndex),selected=target.selectedTokenIndices;
-  selected.has(index)?selected.delete(index):selected.add(index);
+function mountVocabularyTaps(target) {
+  target.joinedGaps||=new Set();
+  app.querySelectorAll('.word-token').forEach((button)=>button.onclick=()=>toggleUnknown(button,target));
+  app.querySelectorAll('.word-gap').forEach((gap)=>gap.onclick=()=>toggleGap(gap,target));
+  renderVocabularyView(target);
+}
+// 熟語に含まれない選択語は同じ語の全出現を着色。熟語内の出現は選択した出現だけ着色。
+function renderVocabularyView(target) {
+  const selected=target.selectedTokenIndices,joins=target.joinedGaps,inPhrase=(i)=>joins.has(i)||joins.has(i-1);
+  const buttons=[...app.querySelectorAll('.word-token')].map((el)=>({el,index:Number(el.dataset.tokenIndex),word:el.dataset.word}));
+  const singles=new Set(buttons.filter(({index})=>selected.has(index)&&!inPhrase(index)).map(({word})=>word));
+  const marked=new Set();
+  for(const {el,index,word} of buttons){
+    const on=inPhrase(index)?selected.has(index):singles.has(word);
+    if(on)marked.add(index);
+    el.classList.toggle('unknown',on);el.setAttribute('aria-pressed',String(on));
+  }
+  app.querySelectorAll('.word-gap').forEach((gap)=>{
+    const left=Number(gap.dataset.gap),joined=joins.has(left);
+    gap.classList.toggle('joined',joined);gap.classList.toggle('gap-active',!joined&&(marked.has(left)||marked.has(left+1)));
+  });
+}
+function syncUnknownWords(target) {
   const previous=target.unknownWords;
-  target.unknownWords=new Map(vocabularyFromSelection(target.content.passage,[...selected]).map(word=>{
+  target.unknownWords=new Map(vocabularyFromJoins(target.content.passage,[...target.selectedTokenIndices],[...target.joinedGaps]).map(word=>{
     const known=previous.get(word)||target.content.vocabulary?.[word];
     const rawMeaning=typeof known==='string'?known:known?.generalMeaning||known?.basicMeaning||known?.contextMeaning;
     return [word,normalizeUnknownWord({...(typeof known==='string'?{generalMeaning:known}:known),word,pending:!known||!isJapaneseMeaning(rawMeaning)})];
   }));
-  button.classList.toggle('unknown',selected.has(index));button.setAttribute('aria-pressed',String(selected.has(index)));
+  renderVocabularyView(target);
+}
+function toggleUnknown(button,target=session) {
+  const index=Number(button.dataset.tokenIndex),selected=target.selectedTokenIndices,joins=target.joinedGaps||=new Set(),inPhrase=(i)=>joins.has(i)||joins.has(i-1);
+  if(inPhrase(index)){selected.delete(index);joins.delete(index);joins.delete(index-1);}
+  else if(button.classList.contains('unknown')){
+    app.querySelectorAll(`.word-token[data-word="${CSS.escape(button.dataset.word)}"]`).forEach((el)=>{const i=Number(el.dataset.tokenIndex);if(!inPhrase(i))selected.delete(i);});
+  }else selected.add(index);
+  syncUnknownWords(target);
+}
+function toggleGap(gap,target=session) {
+  const left=Number(gap.dataset.gap),joins=target.joinedGaps||=new Set();
+  if(joins.has(left))joins.delete(left);
+  else if(gap.classList.contains('gap-active')){joins.add(left);target.selectedTokenIndices.add(left);target.selectedTokenIndices.add(left+1);}
+  else return;
+  syncUnknownWords(target);
 }
 function finishLongReading(timedOut=false) { if(session.phase!=='reading')return; clearInterval(session.timer); session.readingTime=Math.min(session.readingLimit,Math.max(1,nowSeconds()-session.startedAt)); session.readingTimedOut=timedOut; session.phase='questions'; session.questionIndex=0; session.longAnswers=[]; renderLongQuestions(); }
 
@@ -261,7 +298,7 @@ async function submitLong(event) {
   if(!summary||summary.length<40){app.querySelector('.form-notice').hidden=false;return;}
   current.summaryDraft=summary; current.submitting=true; current.phase='grading';
   try {
-  store.pendingLong={sessionId:current.sessionId,generationId:current.generationId,mode:'long',content:current.content,difficulty:current.difficulty,longAnswers:current.longAnswers,readingTime:current.readingTime,readingLimit:current.readingLimit,summaryDraft:summary,unknownWords:[...current.unknownWords],...(current.selectedTokenIndices?{selectedTokenIndices:[...current.selectedTokenIndices],expressionsResolved:Boolean(current.expressionsResolved)}:{}),phase:'grading-pending'};
+  store.pendingLong={sessionId:current.sessionId,generationId:current.generationId,mode:'long',content:current.content,difficulty:current.difficulty,longAnswers:current.longAnswers,readingTime:current.readingTime,readingLimit:current.readingLimit,summaryDraft:summary,unknownWords:[...current.unknownWords],...(current.selectedTokenIndices?{selectedTokenIndices:[...current.selectedTokenIndices],joinedGaps:[...(current.joinedGaps||[])],expressionsResolved:Boolean(current.expressionsResolved)}:{}),phase:'grading-pending'};
   saveState(store);
   const mcCorrect=current.longAnswers.filter(isCorrectAnswer).length;
   renderLoading('採点中','理解の正確さと要約の質を確認しています。');
@@ -287,7 +324,7 @@ async function submitLong(event) {
 
 function resumePendingLong() {
   if(!store.pendingLong)return;
-  session={...store.pendingLong,unknownWords:new Map(store.pendingLong.unknownWords),...(store.pendingLong.selectedTokenIndices?{selectedTokenIndices:new Set(store.pendingLong.selectedTokenIndices)}:{}),submitting:false};renderGradingPending();
+  session={...store.pendingLong,unknownWords:new Map(store.pendingLong.unknownWords),...(store.pendingLong.selectedTokenIndices?{selectedTokenIndices:new Set(store.pendingLong.selectedTokenIndices),joinedGaps:new Set(store.pendingLong.joinedGaps||[])}:{}),submitting:false};renderGradingPending();
 }
 
 function renderGradingPending() {
@@ -300,10 +337,7 @@ function renderGradingPending() {
 
 async function resolveUnknownWords(current=session) {
   if(current.selectedTokenIndices&&!current.expressionsResolved){
-    let words;
-    try{words=await resolveSelectedVocabulary(current.content.passage,[...current.selectedTokenIndices]);}
-    catch{current.expressionLookupFailed=true;throw Error('Expression classification unavailable');}
-    current.expressionLookupFailed=false;
+    const words=vocabularyFromJoins(current.content.passage,[...current.selectedTokenIndices],[...(current.joinedGaps||[])]);
     const previous=current.unknownWords;
     current.unknownWords=new Map(words.map(word=>[word,previous.get(word)||{pending:true}]));current.expressionsResolved=true;
   }

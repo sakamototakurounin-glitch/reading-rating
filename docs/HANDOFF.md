@@ -16,6 +16,16 @@ Claude Code / Codex のどちらも、作業開始時にこのファイルを読
 - E2E はLong採点（20+10=30、要約11→10、和訳の並び）とQuick Rating・読書時間・旧履歴互換性・リセットを検証する。`scripts/check-bank-browser.mjs` は旧来のAPI再試行などの追加確認用（Edge 前提）。
 
 ## 作業記録
+### 2026-12-04 Claude Code — 未知語の同語色付けを復元・隙間タップで熟語を作る（`claude/vocab-select`）
+- 仕様変更（Long・Quick の読書画面）：
+  - 語をタップすると本文中の同じ語の全出現に色が付く（a8218f0 で失われた挙動の復元）。色の付いた出現をタップするとその語の選択がすべて外れる。熟語に含まれる出現は対象外。
+  - 空白だけで隣り合う2語の隙間をタップすると2語を結合して熟語にする（もう一度タップで解除、語の選択は残る）。隙間は隣の語のどちらかが選択中のときだけ反応（誤タップ防止）。当たり判定は空白の左右6px・上下4px拡大。結合済みの隙間は語と同じ色。
+  - 熟語の判定は AI（/api/classify-expressions）をやめ、ユーザーの結合だけで決める（結合していない連続語は単独の語）。API ファイルと resolveSelectedVocabulary・既存テストは残置。
+  - 状態 `joinedGaps`（左の token index）を Long の session・pendingLong（配列、無い既存データは空）と Quick の quickVocab に追加。保存形式 record.unknownWords は不変。
+- テスト：npm test 124件・E2E 58件成功（e2e/vocab-select.spec.js 追加）。
+- 表示バージョンを ver 2.9 に（index.html・app.js・package.json）。
+- 未解決：スマホ実機での隙間のタップしやすさは未確認（"a" など短い語の両側が結合可能だと語自体の押せる幅が狭い）。
+
 ### 2026-12-04 Claude Code — Long Rating だけのリセット（`claude/long-rating-reset`）
 - 仕様変更：プロフィール →「設定」に「Long Ratingをリセット」を追加。初回設定と同じスライダーで新しい Long Rating を選び直す（キャンセル可）。履歴（Long・Quick）・Quick Rating・未知語リストは変更しない。
 - 保存：`reading-rating-state-v1` に `longRatingResets`（`[{date, rating}]`）を追加（無い既存データは `[]` として扱う。「最初から」で消去）。`recalculateLongHistory` は旧バージョン履歴の再計算時、リセット日時以降の記録をリセット値から計算し、リセットが巻き戻らない（リセット無しは従来と同一）。

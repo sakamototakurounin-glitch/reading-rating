@@ -87,6 +87,10 @@ h1 em { color:#517361; font-family:"Playfair Display",serif; font-weight:600; }
 .word-token { display:inline; border:0; padding:0; margin:0; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:2px; }
 .word-token:hover { background:#f0e4be; }
 .word-token.unknown { background:#f4b598; box-shadow:0 0 0 2px #f4b598; }
+.word-gap { position:relative; }
+.word-gap.gap-active { background:#fbe3d6; cursor:pointer; }
+.word-gap.gap-active::before, .word-gap.joined::before { content:""; position:absolute; top:-4px; bottom:-4px; left:-6px; right:-6px; z-index:1; }
+.word-gap.joined { background:#f4b598; box-shadow:0 0 0 2px #f4b598; cursor:pointer; }
 .reading-footer { padding:42px max(30px,calc((100% - 790px)/2)); background:var(--cream); border-top:1px solid var(--line); }
 .reading-footer .primary-button { margin-top:22px; }
 .summary-card { margin:48px 0; padding:38px; background:var(--ink); color:white; }
