@@ -49,3 +49,20 @@ test('classification API returns conservative lexical spans and rejects malforme
     const bad=makeResponse();await handler({method:'POST',body:{passage:'take action',selectedTokenIndices:[0,1]}},bad);assert.equal(bad.code,503);
   }finally{globalThis.fetch=oldFetch;if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey;}
 });
+
+import {vocabularyFromJoins} from '../lib/expression-selection.js';
+test('vocabularyFromJoins builds phrases only from joined selected neighbors',()=>{
+  const text='We take into account today. People work, solar panels help.\n\nTake action.';
+  // tokens: we0 take1 into2 account3 today4 people5 work6 solar7 panels8 help9 take10 action11
+  assert.deepEqual(vocabularyFromJoins(text,[1,2],[]),['take','into']);
+  assert.deepEqual(vocabularyFromJoins(text,[1,2],[1]),['take into']);
+  assert.deepEqual(vocabularyFromJoins(text,[1,2,3],[1,2]),['take into account']);
+  assert.deepEqual(vocabularyFromJoins(text,[1,2,3],[2]),['take','into account']);
+  // 句読点・段落をまたぐ結合、未選択の隣への結合は無効
+  assert.deepEqual(vocabularyFromJoins(text,[4,5],[4]),['today','people']);
+  assert.deepEqual(vocabularyFromJoins(text,[9,10],[9]),['help','take']);
+  assert.deepEqual(vocabularyFromJoins(text,[1],[1]),['take']);
+  // 重複除去
+  assert.deepEqual(vocabularyFromJoins('take it. take it',[0,1,2,3],[0,2]),['take it']);
+  assert.deepEqual(vocabularyFromJoins('run fast. run slow',[0,2],[]),['run']);
+});

@@ -3,7 +3,7 @@
 ## 構成
 - 静的フロント：`index.html` / `styles.css` / `src/`（UI）/ `lib/`（ロジック、ES Modules、フレームワークなし）
 - サーバー：`api/*.js` = Vercel Serverless Functions（OpenAI Responses API を中継、`api/_openai.js`、既定モデル gpt-4.1-mini）
-  - 使用中：`grade-summary`（要約採点）、`lookup-words`（単語）、`recognize-handwriting`（手書き）、`classify-expressions`
+  - 使用中：`grade-summary`（要約採点）、`lookup-words`（単語）、`recognize-handwriting`（手書き）、`classify-expressions`（現在フロントからは未使用）
   - 無効（410）：`generate-quick` / `generate-long`（出題は固定バンクのみ）
 - データ：`data/banks/`（Quick 167 本文 / Long 300 本文・Level 0〜9）、`data/translations/long/`（Long の和訳）
 - ビルド：`scripts/build.js` が `dist/` にコピーするだけ。Vercel は `dist/` を配信し、`/api` 以外は index.html へリライト
@@ -32,6 +32,7 @@
 - 教材全1500問の正解 `score` も4点、誤答は0点。`scripts/long_bank_format.py` が取り込み時に旧3点の正解メタデータを4点へ変換する。本文・設問・和訳・正解IDは保持し、不正な正解IDや部分点は拒否する。manifest の `longScoring` と実採点の一致をテストする。
 - Long 全レベルで解説（rationale）なし（2026-10。L2・L3 は新版、L4・L5 は作成ガイドに基づき全文再生成、その他は英文そのままで解説を和訳に置換）。設問・選択肢の和訳（`stem_ja`・`choices[].text_ja`）を持ち、`adaptLong` が `promptJa`・`choicesJa` に変換して結果画面に表示する。和訳がない問題は従来の解説を表示。
 - Quick（2026-11）も本文和訳（`data/translations/quick/QR###.json`）と設問・選択肢の和訳（`prompt_ja`・`options[].text_ja`）を持ち、結果画面は解説の代わりに和訳を表示。未知語は3本の本文ごとに選択し（`session.quickVocab`）、結果画面で本文ごとに `/api/lookup-words` で意味を取得して記録に保存。
+- 未知語の選択（2026-12）：本文は語ごとの `.word-token`（出現位置 index）と、空白だけで隣り合う語の間の `.word-gap`（`data-gap`=左の index）に分割。単独で選んだ語は同じ語（data-word）の全出現に着色し、着色した出現を押すと熟語外の同語の選択をすべて外す。選択済みの語に隣接する隙間をタップすると2語を結合（`joinedGaps`、Long の `pendingLong` / Quick の `quickVocab` にも保存。無い場合は空扱い）、再タップで解除。結合済みの語は同語着色の対象外。結果時の語リストは `lib/expression-selection.js` の `vocabularyFromJoins`（結合でつながった並び→1熟語、他→単独語）で決め、`/api/classify-expressions`（AI判定）は呼ばない。
 - 詳細仕様は README.md / BANK_INTEGRATION_REPORT.md / TRANSLATION_SCORING_RELEASE.md
 
 ## テスト
