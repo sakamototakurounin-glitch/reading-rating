@@ -46,9 +46,9 @@ function renderHome() {
   session=null;
   activeQuestionTimerCancel(); activeQuestionTimerCancel=()=>{};
   document.body.classList.remove('question-active');
-  document.title = 'Reading Rating ver 2.9';
+  document.title = 'Reading Rating ver 3.0';
   if (store.internalRating === null || store.internalRating === undefined) { renderRatingSetup(); return; }
-  app.innerHTML = `<section class="compact-home"><div class="home-heading"><p class="eyebrow">VER 2.9</p><h1>Choose a mode</h1></div><div class="compact-mode-grid" aria-label="トレーニングモード"><article class="compact-mode quick-mode"><div><p class="mode-tag">速読</p><h2>Quick</h2><p class="mode-spec">短い英文 3本・9問 ／ テンポと正確さ</p></div><button class="primary-button dark" data-start="quick">始める <span>→</span></button></article><article class="compact-mode long-mode"><div><p class="mode-tag">精読</p><h2>Long</h2><p class="mode-spec">長文 1本・5問＋日本語要約 ／ 深い理解</p></div><button class="primary-button dark" data-start="long">始める <span>→</span></button></article></div></section>`;
+  app.innerHTML = `<section class="compact-home"><div class="home-heading"><p class="eyebrow">VER 3.0</p><h1>Choose a mode</h1></div><div class="compact-mode-grid" aria-label="トレーニングモード"><article class="compact-mode quick-mode"><div><p class="mode-tag">速読</p><h2>Quick</h2><p class="mode-spec">短い英文 3本・9問 ／ テンポと正確さ</p></div><button class="primary-button dark" data-start="quick">始める <span>→</span></button></article><article class="compact-mode long-mode"><div><p class="mode-tag">精読</p><h2>Long</h2><p class="mode-spec">長文 1本・5問＋日本語要約 ／ 深い理解</p></div><button class="primary-button dark" data-start="long">始める <span>→</span></button></article></div></section>`;
   app.querySelector('[data-start="quick"]').onclick = startQuick;
   app.querySelector('[data-start="long"]').onclick = startLong;
   if(store.pendingLong){app.insertAdjacentHTML('beforeend','<section class="review-card"><p>採点保留の要約があります。Ratingは未更新です。</p><button class="primary-button" data-resume-grade>採点を再開する</button></section>');app.querySelector('[data-resume-grade]').onclick=resumePendingLong;}
@@ -245,7 +245,7 @@ function renderVocabularyView(target) {
   for(const {el,index,word} of buttons){
     const on=inPhrase(index)?selected.has(index):singles.has(word);
     if(on)marked.add(index);
-    el.classList.toggle('unknown',on);el.setAttribute('aria-pressed',String(on));
+    el.classList.toggle('unknown',on);el.classList.toggle('join-l',joins.has(index-1));el.classList.toggle('join-r',joins.has(index));el.setAttribute('aria-pressed',String(on));
   }
   app.querySelectorAll('.word-gap').forEach((gap)=>{
     const left=Number(gap.dataset.gap),joined=joins.has(left);
