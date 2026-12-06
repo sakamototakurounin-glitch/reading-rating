@@ -245,7 +245,7 @@ function renderVocabularyView(target) {
   for(const {el,index,word} of buttons){
     const on=inPhrase(index)?selected.has(index):singles.has(word);
     if(on)marked.add(index);
-    el.classList.toggle('unknown',on);el.setAttribute('aria-pressed',String(on));
+    el.classList.toggle('unknown',on);el.classList.toggle('join-l',joins.has(index-1));el.classList.toggle('join-r',joins.has(index));el.setAttribute('aria-pressed',String(on));
   }
   app.querySelectorAll('.word-gap').forEach((gap)=>{
     const left=Number(gap.dataset.gap),joined=joins.has(left);

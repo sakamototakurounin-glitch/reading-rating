@@ -34,9 +34,9 @@ test('隙間をタップして熟語を作り、AI判定なしで結果に1つ�
   const gap=page.locator(`.word-gap[data-gap="${pair.gap}"]`);
   const left=page.locator(`.word-token[data-token-index="${pair.gap}"]`),right=page.locator(`.word-token[data-token-index="${Number(pair.gap)+1}"]`);
   await gap.click({force:true});await expect(gap).not.toHaveClass(/joined/); // 未選択同士は反応しない
-  await left.click();await expect(gap).toHaveClass(/gap-active/);
+  await left.click();await expect(gap).toHaveClass(/gap-active/);await expect(gap).toHaveCSS('background-color','rgba(0, 0, 0, 0)'); // 隙間は最初非表示
   await gap.click({force:true});
-  await expect(gap).toHaveClass(/joined/);await expect(right).toHaveClass(/unknown/);
+  await expect(gap).toHaveClass(/joined/);await expect(right).toHaveClass(/unknown/);await expect(left).toHaveClass(/join-r/);await expect(right).toHaveClass(/join-l/);await expect(left).toHaveCSS('border-top-right-radius','0px'); // 結合側の角を落として継ぎ目なし
   await page.locator('[data-finish]').click();
   for(let n=0;n<9;n++){await page.locator('.choice-list label').first().click();await page.locator('[data-confirm]').click();if(n%3===2&&n<8)await page.locator('[data-begin-reading]').click().then(()=>page.locator('[data-finish]').click());}
   await expect(page.locator('.result-page')).toBeVisible();
