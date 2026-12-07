@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 
 const KEY='reading-rating-state-v1';
 const long=['a','b'].map((id,i)=>({id,date:`2026-01-0${i+1}T00:00:00Z`,title:`Case ${id}`,
-  internalRatingBefore:40+i*1.5,internalRatingAfter:41.5+i*1.5,displayRatingBefore:Math.round(40+i*1.5),displayRatingAfter:Math.round(41.5+i*1.5),
-  passageDifficulty:9,totalScore:30,scoreMax:30,summary:'要約',summaryScore:10,unknownWords:[],expectedAccuracy:.5,ratingMultiplier:1,ratingDelta:1.5,ratingRuleVersion:'long-cap-1.5-v1'}));
+  internalRatingBefore:40+i*2,internalRatingAfter:42+i*2,displayRatingBefore:40+i*2,displayRatingAfter:42+i*2,
+  passageDifficulty:9,totalScore:30,scoreMax:30,summary:'要約',summaryScore:10,unknownWords:[],expectedAccuracy:.5,ratingMultiplier:1,ratingDelta:2,ratingRuleVersion:'long-cap-2.0-v1'}));
 
 test('Long Rating reset keeps history and Quick Rating, and survives reload',async({page})=>{
   await page.route('**/api/**',route=>route.fulfill({status:503,body:'{}'}));
   await page.addInitScript(({key,long})=>{
-    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({internalRating:43,quickRating:62,longHistory:[...long].reverse(),quickHistory:[],passageHistory:[]}));
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({internalRating:44,quickRating:62,longHistory:[...long].reverse(),quickHistory:[],passageHistory:[]}));
   },{key:KEY,long});
   await page.goto('/');await expect(page.locator('.compact-home')).toBeVisible();
   await page.locator('.profile-button').click();
-  await expect(page.locator('[data-rating-mode="long"] strong')).toHaveText('43');
+  await expect(page.locator('[data-rating-mode="long"] strong')).toHaveText('44');
   await page.locator('.settings-panel > summary').click();
   await page.locator('[data-reset-long]').click();
   await expect(page.locator('.rating-setup h1')).toHaveText('Long Ratingを選び直す');

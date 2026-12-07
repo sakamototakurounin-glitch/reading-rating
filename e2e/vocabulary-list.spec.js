@@ -8,7 +8,7 @@ test('未知語リスト: Long/Quick の未知語を重複なく表示し、横�
   await page.route('**/api/**',route=>route.fulfill({status:503,body:'{}'}));
   await page.addInitScript(({key,state})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));},{key:KEY,state:{
     internalRating:40,quickRating:40,passageHistory:[],
-    longHistory:[{id:'l1',ratingRuleVersion:'long-cap-1.5-v1',date:'2026-03-01T10:00:00.000Z',unknownWords:[w('Allocate','配分する','They allocate funds.'),w('rare','まれな','A rare bird.')]}],
+    longHistory:[{id:'l1',ratingRuleVersion:'long-cap-2.0-v1',date:'2026-03-01T10:00:00.000Z',unknownWords:[w('Allocate','配分する','They allocate funds.'),w('rare','まれな','A rare bird.')]}],
     quickHistory:[{id:'q1',date:'2026-03-05T10:00:00.000Z',unknownWords:[w('allocate','配分する','Allocate time.'),w('swift','素早い','A swift reply.')]}]}});
   await page.goto('/');
   await page.locator('.profile-button').click();

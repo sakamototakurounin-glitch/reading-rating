@@ -7,7 +7,7 @@ import { mergeSessionHistory, persistLongRatingMigration } from '../lib/history-
 const record=(id,date,before,level,score,max=30)=>({id,date,internalRatingBefore:before,internalRatingAfter:before+2.5,displayRatingBefore:displayRating(before),displayRatingAfter:displayRating(before+2.5),passageDifficulty:level,totalScore:score,scoreMax:max,summary:'元の要約',passage:{title:'元の本文'},unknownWords:[{word:'test',generalMeaning:'試験'}],expectedAccuracy:.5,ratingMultiplier:5});
 
 test('Long cap leaves the raw formula and all sub-cap changes unchanged',()=>{
-  assert.equal(updateRating(30,1,0).delta,1.5);assert.equal(updateRating(30,0,1).delta,-1.5);
+  assert.equal(updateRating(30,1,0).delta,2);assert.equal(updateRating(30,0,1).delta,-2);
   assert.equal(updateRating(30,.9,expectedAccuracy(30,2)).delta,7.5*(.9-expectedAccuracy(30,2)));
 });
 
@@ -16,11 +16,11 @@ test('chronological replay recomputes expectations and carries unrounded Ratings
   const quick=[{id:'quick',ratingDelta:2}];
   const state={internalRating:45,quickRating:70,longHistory:[newest,oldest],quickHistory:quick,pendingLong:{phase:'grading-pending'}};
   const next=recalculateLongHistory(state);
-  assert.equal(next.longHistory[1].internalRatingAfter,41.5);
-  assert.equal(next.longHistory[0].internalRatingBefore,41.5);
-  assert.equal(next.longHistory[0].expectedAccuracy,expectedAccuracy(41.5,0));
+  assert.equal(next.longHistory[1].internalRatingAfter,42);
+  assert.equal(next.longHistory[0].internalRatingBefore,42);
+  assert.equal(next.longHistory[0].expectedAccuracy,expectedAccuracy(42,0));
   assert.equal(next.internalRating,40);assert.equal(next.quickRating,70);assert.strictEqual(next.quickHistory,quick);assert.strictEqual(next.pendingLong,state.pendingLong);
-  for(const r of next.longHistory){assert.equal(r.ratingRuleVersion,LONG_RATING_VERSION);assert.ok(Math.abs(r.internalRatingAfter-r.internalRatingBefore)<=1.5);assert.equal(r.ratingMultiplier,1);assert.strictEqual(r.passage,state.longHistory.find(x=>x.id===r.id).passage);assert.equal(r.summary,'元の要約');assert.ok(r.ratingMigrationOriginal);}
+  for(const r of next.longHistory){assert.equal(r.ratingRuleVersion,LONG_RATING_VERSION);assert.ok(Math.abs(r.internalRatingAfter-r.internalRatingBefore)<=2);assert.equal(r.ratingMultiplier,1);assert.strictEqual(r.passage,state.longHistory.find(x=>x.id===r.id).passage);assert.equal(r.summary,'元の要約');assert.ok(r.ratingMigrationOriginal);}
   assert.equal(oldest.internalRatingAfter,42.5);assert.equal(state.internalRating,45);
   assert.equal(next.longRatingMigration.originalInternalRating,45);
 });
@@ -66,7 +66,7 @@ test('newly discovered old records trigger full replay while keeping the origina
   const original=record('late','2026-01-02',40,17,30);
   const first=recalculateLongHistory({internalRating:42.5,longHistory:[original]});
   const replayed=recalculateLongHistory({...first,longHistory:[first.longHistory[0],record('early','2026-01-01',35,17,30)]});
-  assert.equal(replayed.longHistory[0].internalRatingBefore,36.5);
+  assert.equal(replayed.longHistory[0].internalRatingBefore,37);
   assert.equal(replayed.longHistory[0].ratingMigrationOriginal.internalRatingBefore,40);
   assert.equal(replayed.longRatingMigration.originalInternalRating,42.5);
 });

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const KEY='reading-rating-state-v1';
-const VERSION='long-cap-1.5-v1';
+const VERSION='long-cap-2.0-v1';
 const records=['a','b','c'].map((id,index)=>({
   id,date:`2026-01-0${index+1}T00:00:00Z`,title:`Retained case ${id}`,
   internalRatingBefore:40+index*2.5,internalRatingAfter:42.5+index*2.5,
@@ -30,12 +30,12 @@ async function snapshot(page){return page.evaluate(key=>JSON.parse(localStorage.
 async function verifyMigration(page){
   await expect(page.locator('.compact-home')).toBeVisible();
   const state=await snapshot(page);
-  expect(state.internalRating).toBe(44.5);expect(state.quickRating).toBe(62);expect(state.quickHistory).toEqual([quick]);
+  expect(state.internalRating).toBe(46);expect(state.quickRating).toBe(62);expect(state.quickHistory).toEqual([quick]);
   expect(state.pendingLong.summaryDraft).toBe('保留中の回答');
   const ordered=[...state.longHistory].reverse();
-  expect(ordered.map(r=>[r.internalRatingBefore,r.internalRatingAfter])).toEqual([[40,41.5],[41.5,43],[43,44.5]]);
+  expect(ordered.map(r=>[r.internalRatingBefore,r.internalRatingAfter])).toEqual([[40,42],[42,44],[44,46]]);
   for(const [index,r] of ordered.entries()){
-    expect(r.ratingRuleVersion).toBe(VERSION);expect(r.ratingDelta).toBe(1.5);
+    expect(r.ratingRuleVersion).toBe(VERSION);expect(r.ratingDelta).toBe(2);
     expect(r.ratingMigrationOriginal.internalRatingAfter).toBe(records[index].internalRatingAfter);
     expect(r.totalScore).toBe(records[index].totalScore);expect(r.scoreMax).toBe(records[index].scoreMax);
     expect(r.originalPassage).toBe(records[index].originalPassage);expect(r.summary).toBe(records[index].summary);
@@ -50,12 +50,12 @@ for(const source of ['mixed','idb-only','local-only'])test(`Long history migrati
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await seed(page,source);await page.reload();const migrated=await verifyMigration(page);
   await page.locator('.profile-button').click();
-  await expect(page.locator('[data-rating-mode="long"] strong')).toHaveText('45');
+  await expect(page.locator('[data-rating-mode="long"] strong')).toHaveText('46');
   await expect(page.locator('[data-rating-mode="quick"] strong')).toHaveText('62');
   await page.locator('[data-trend]').click();await expect(page.locator('.trend-long .trend-dot')).toHaveCount(4);
   await page.locator('[data-profile]').click();await page.locator('[data-history="long"]').click();
-  await expect(page.locator('[data-history-detail]').first()).toContainText('Rating 43 → 45');
-  await page.locator('[data-history-detail]').first().click();await expect(page.locator('.history-detail-page')).toContainText('Rating 43 → 45');
+  await expect(page.locator('[data-history-detail]').first()).toContainText('Rating 44 → 46');
+  await page.locator('[data-history-detail]').first().click();await expect(page.locator('.history-detail-page')).toContainText('Rating 44 → 46');
   await page.reload();await expect(page.locator('.compact-home')).toBeVisible();
   const reloaded=await snapshot(page);
   expect(reloaded.internalRating).toBe(migrated.internalRating);expect(reloaded.longRatingMigration).toEqual(migrated.longRatingMigration);
